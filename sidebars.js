@@ -10,6 +10,7 @@ const sidebars = {
   start: [
     'intro',
     'getting-started/how-it-works',
+    'getting-started/creator-review-workflow',
     'getting-started/roles-and-access',
     'getting-started/launch-checklist',
     'getting-started/glossary',
@@ -89,6 +90,7 @@ const sidebars = {
       items: [
         'admin/community/creators',
         'admin/community/review-queue',
+        {type: 'ref', id: 'getting-started/creator-review-workflow', label: 'Creator review workflow'},
         'admin/community/comments-and-reviews',
         'admin/community/ai-usage',
       ],
@@ -153,6 +155,7 @@ const sidebars = {
       label: 'Your series',
       collapsed: false,
       items: [
+        {type: 'ref', id: 'getting-started/creator-review-workflow', label: 'The whole workflow'},
         'creator/series',
         'creator/create-series',
         'creator/upload-episodes',

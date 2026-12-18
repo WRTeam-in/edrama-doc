@@ -1,0 +1,478 @@
+---
+title: "Creator review workflow, step by step"
+sidebar_label: "Creator review workflow"
+description: "How a creator's series goes from the Creator Portal to live in the app: who does what at each step, what they see, and what happens after the review team decides."
+---
+
+A creator builds a series in the **Creator Portal** and sends it to your **review team**, who check it in the **Admin Panel** and decide. An approved series is live in the app straight away. If it isn't approved, the creator sees why and what to do next. Here is the whole journey, in order.
+
+<Journey
+  lanes={{
+    creator: {name: 'Creator', place: 'works in the Creator Portal'},
+    team: {name: 'Review team', place: 'works in the Admin Panel'},
+  }}
+  steps={[
+    {lane: 'creator', title: 'Sign in', text: 'With the same account as in the eDrama app.', to: '#step-1'},
+    {lane: 'creator', title: 'Create the series', text: 'Title, poster and price, saved as a private draft.', to: '#step-2'},
+    {lane: 'creator', title: 'Upload the episodes', text: 'Until every episode says it’s ready.', to: '#step-3'},
+    {lane: 'handoff', title: 'Send it for review', text: 'Confirm the rights and send. The series is now locked.', receive: 'It appears in the Review queue', to: '#step-4'},
+    {lane: 'team', title: 'Review it', text: 'Watch the episodes and check the details.', to: '#step-5'},
+    {lane: 'team', title: 'Decide', text: 'Approve, request changes or reject, with a reason.', to: '#step-6'},
+    {
+      lane: 'return',
+      title: 'The decision reaches the creator',
+      send: 'Sends the decision and its reason',
+      outcomes: [
+        {tone: 'live', label: 'Approved:', text: 'live in the app straight away.'},
+        {tone: 'warn', label: 'Changes requested:', text: 'fix it and send it again.'},
+        {tone: 'danger', label: 'Rejected:', text: 'final.'},
+      ],
+      to: '#step-7',
+    },
+    {lane: 'creator', title: 'Follow it and carry on', text: 'Status, notices, new episodes and release times.', to: '#step-8'},
+  ]}
+  idle={{
+    team: {row: 2, text: 'Sees nothing yet: a draft is private.'},
+    creator: {row: 5, text: 'Waits: the series is locked while it’s in review.'},
+  }}
+  caption="Select a step to read it."
+  legend="A solid line means that side is working on the series; a dashed line means it’s waiting."
+/>
+
+Your own team's titles don't take this path: they're published from the [title editor](../admin/content/title-editor.mdx) and never enter the Review queue.
+
+:::note[Before the first creator]
+The platform team does a one-time setup first: sign-in, email, video processing and the Creator Terms. See [One-time setup](#setup) at the end of this page.
+:::
+
+## 1. The creator signs in {#step-1}
+
+<StepInfo who="creator" where="Sign in" done="The creator sees Home in the Creator Portal." />
+
+Creators sign in with the same account they use in the eDrama app. Before the first time, they need an invitation.
+
+### How a creator gets in
+
+- **Your team invites them:** <Path>Community › Creators</Path> › **Invite creator**. Enter their name, handle, email and revenue share, and add a personal note if you like.
+- **Or they apply** at `https://your-domain.com/creator/apply`. If your team accepts, an email with their link goes out.
+
+Either way, the creator gets an email with a link that works **once, for 7 days**.
+
+### The first time
+
+<Steps>
+
+1. Open the link in the email and choose **Sign in to accept**.
+2. Sign in (see the ways below). This accepts the invitation, and the creator's account becomes **Active**.
+3. Read the **Creator Terms**, tick the box and choose **Accept and continue**. Home opens with *Thanks. You can create your first series now.*
+
+</Steps>
+
+### Every time after that
+
+Open <ServerUrl path="/creator" inline /> and choose a way to sign in:
+
+- **Continue with Google**
+- **Email** and password, with **Forgot password?** if needed
+- **Phone**: a 6-digit code by text message (when the platform allows phone sign-in)
+
+A session lasts 12 hours. There's no Sign in with Apple in the portal.
+
+<details id="wf-sign-in-messages">
+<summary><strong>Messages a creator might see when signing in</strong></summary>
+
+| The creator sees | What it means |
+|---|---|
+| *This isn't a creator account yet* | They signed in with a different account from the one they accepted the invitation with. Sign out and use that one, or apply. |
+| *Your creator account is suspended* | Your team suspended them. A suspension also ends an open session at the next click. |
+| *Creator sign-in isn't set up yet* | The platform's sign-in setup isn't finished ([One-time setup](#setup)). |
+| The Creator Terms again | The platform published a new version. Accepting it lets them carry on. |
+| The invitation link doesn't work | It was used, it's more than 7 days old, or a newer one replaced it. Your team chooses **Resend invite** on the creator's row. |
+
+A team member who opens the creators' sign-in page by mistake can use **Admin Panel sign-in** in the box at the foot of the card. More: [Becoming a creator](../creator/becoming-a-creator.mdx).
+
+</details>
+
+## 2. The creator creates the series {#step-2}
+
+<StepInfo who="creator" where="New series" done="The series is saved as a draft that only the creator can see." />
+
+<Steps>
+
+1. Choose **New series** at the top of the menu.
+2. Fill in the form. The essentials are a **title**, an **age rating**, a **poster** and a **price per episode**.
+3. Choose **Create series**. The portal confirms: *Series created as a draft.*
+
+</Steps>
+
+A draft is private: your review team sees nothing until the creator sends it. Until then, the creator can change it or delete it at any time.
+
+<details id="wf-series-form">
+<summary><strong>Everything on the New series form</strong></summary>
+
+| Section | What goes in it |
+|---|---|
+| **Details** | **Title** (required), synopsis (up to 280 characters, no spoilers past episode 3), subtitle, a short label for Home, a release schedule line such as "New episodes every Friday", audio languages, up to 3 categories, and the **age rating** (required: All, 13+, 16+ or 18+). |
+| **Other languages** | Optional translations of the details. |
+| **Artwork** | The **poster** (required, portrait 2:3, at least 600 × 900) and an optional wide banner (16:9, at least 960 × 540). JPG, PNG or WebP up to 5 MB. Pictures of another shape open a crop tool. |
+| **Free episodes and price** | How many episodes are free (at least 5) and the **coin price per episode** (30 to 90 coins). This is the creator's proposal: the reviewer confirms it. |
+| **Where it's shown** | Every region, or only the regions the creator picks. The reviewer confirms this too. |
+
+The numbers are the platform's defaults. While a picture is uploading, the button reads *Uploading file…*. The creator doesn't confirm their rights here; that comes when they send it (step 4). More: [Create & edit a series](../creator/create-series.mdx).
+
+</details>
+
+## 3. The creator uploads the episodes {#step-3}
+
+<StepInfo who="creator" where="Upload episodes" done="Every episode shows “Ready to submit? Yes”." />
+
+The episodes are video files from the creator's computer. The poster and banner were already added in step 2.
+
+<Steps>
+
+1. Open the series and choose **Upload episodes**.
+2. Drag the video files onto the page: MP4, MOV or MKV, up to 2 GB each. Episode numbers are read from the file names, such as `EP07`. Check them.
+3. Choose **Upload N files** and keep the page open until they've gone. If the connection drops, the upload picks up where it stopped.
+4. Wait while each episode goes from **Uploading** to **Processing** to **Ready**.
+
+</Steps>
+
+Before it can be sent, a series needs **at least as many episodes as it gives free** (5 by default), and each episode should say **Yes** under **Ready to submit?**. Subtitles and episode names are optional.
+
+<details id="wf-ready-to-submit">
+<summary><strong>What “Ready to submit?” means</strong></summary>
+
+| It shows | What to do |
+|---|---|
+| **Yes** | Nothing. It's ready to go. |
+| *Not yet: still uploading or processing* | Wait a few minutes. |
+| *No: the upload failed* | Choose **Re-upload & retry**. The reason is shown. |
+| *No: shorter than 45 seconds* | Episodes must be at least 45 seconds long. Choose **Replace video** and upload a longer cut, or delete the episode. |
+
+</details>
+
+<details id="wf-upload-limits">
+<summary><strong>Limits, subtitles, names and YouTube videos</strong></summary>
+
+- Up to **10 episodes** can be uploading or processing at once. If the creator starts more, the extra files stay **Waiting**, and the page doesn't say why: start them again once some have finished.
+- Up to 50 files can wait in the list at a time.
+- **Subtitles**: one SRT or WebVTT file per language, on each episode.
+- **Rename** gives an episode a name; without one, it shows its number.
+- **Add YouTube video** adds an episode that plays from YouTube, when the platform allows it. These episodes are always free.
+
+More: [Upload episodes](../creator/upload-episodes.mdx).
+
+</details>
+
+## 4. The creator sends it, and it reaches the team {#step-4}
+
+<StepInfo who="creator" where="My series › Submit for review" done="The series shows In review." />
+
+<Steps>
+
+1. On the series page, choose **Submit for review**.
+2. Check the list. Each episode says *Goes with the series*, or what it still needs. Anything that stops the series being sent is listed, with a button that leads to the fix.
+3. Tick the box that confirms the rights: *I own this work or have the rights to publish it on eDrama, including its music, images and text.*
+4. Choose **Send for review**.
+
+</Steps>
+
+<Screen
+  id="creator-submit-review"
+  type="browser"
+  wire="editor"
+  url="/creator/titles/26"
+  title="Send for review"
+  caption="Sending a draft series with six ready episodes: each one goes with the series, and the rights box is ticked."
+  markers={[
+    {x: 32.4, y: 15.5, title: 'What happens next', text: 'The review team checks the series and these episodes, and the series can’t be changed while it’s in review.'},
+    {x: 28.8, y: 26.5, title: 'Each episode', text: '“Goes with the series” when it’s ready. Otherwise it shows what it still needs, and it stays a draft.'},
+    {x: 24, y: 53.3, title: 'The rights box', text: 'Required every time the creator sends.'},
+    {x: 27.4, y: 62.9, title: 'Send for review', text: 'Stays off until nothing blocks and the box is ticked.'},
+  ]}
+/>
+
+What changes for the creator straight away:
+
+- The series and the episodes sent with it show **In review**.
+- A notice in the portal and an email confirm that it arrived.
+- The series is **locked**. It can't be edited, take new episodes, or be taken back until the team decides.
+
+Only episodes that are ready go with the series. One that's still processing stays a draft, so it's best to wait until every episode says **Yes**.
+
+### What the review team sees {#step-4-team}
+
+<StepInfo who="team" where="Community › Review queue" done="The series waits in the queue with the oldest items first." />
+
+- **No email or push goes to the team.** Instead, the **Review queue** menu item shows how many items are waiting, and the **Dashboard** lists them under **Needs attention**. Make checking the queue part of someone's day.
+- Each item shows the series, the creator, how long it has waited and who's looking at it.
+- An item turns **amber after 18 hours** and **red after 24**. The aim is a decision within 24 hours.
+
+<details id="wf-who-reviews">
+<summary><strong>Who can review, and how to find items</strong></summary>
+
+<Access area="Review queue" view="See the queue and open its items" edit="Assign, approve, request changes, reject and unpublish" />
+
+Out of the box, the **Owner** and the **Admin** and **Moderator** roles can decide. A **Content Manager** can look but not decide ([Roles & access](roles-and-access.mdx#ready-made-roles)).
+
+In the queue, **Queue** holds what's waiting, and **Decided** and **All** hold the rest. Items can be filtered by type (**Series**, **Episodes**, **Reports**, **Series updates**) and by who has them (**Anyone**, **Assigned to me**, **Unassigned**). The cards at the top count the open items, the longest wait, the typical time to a decision and how many were sent back in the last 30 days. More: [Review queue](../admin/community/review-queue.mdx).
+
+</details>
+
+## 5. The team reviews it {#step-5}
+
+<StepInfo who="team" where="Community › Review queue" done="The reviewer has watched the episodes and checked the details." />
+
+<Steps>
+
+1. Open the item and choose **Assign to me**, so two people don't review the same series.
+2. Check that the **rights box** is green. It means the creator confirmed they own the work, and it shows when they did.
+3. Read the details: the synopsis, age rating, categories, free episodes, price, and where the series will be shown.
+4. Watch the episodes in the built-in player. The checks above the list show how many videos are ready, how many have subtitles, and the total running time.
+5. If the series was sent before, read **Earlier decisions** to see what was asked last time.
+
+</Steps>
+
+<details id="wf-review-rules">
+<summary><strong>Shortcuts and rules</strong></summary>
+
+- Keyboard: **J** and **K** move between items, **A** approves, **R** rejects.
+- If a colleague has an item and can't finish it, choose **Take over**. Until then, only they can decide it.
+- Nobody can approve a series they own as a creator.
+- The rights box also shows the declaration version and the internet address the series was sent from. If it's red, no rights were confirmed: ask the creator to confirm them before you approve.
+
+</details>
+
+## 6. The team decides {#step-6}
+
+<StepInfo who="team" where="Community › Review queue" done="The item moves to Decided, and the creator is told." />
+
+<Decisions
+  items={[
+    {tone: 'live', title: 'Approve', text: 'Confirm the free episodes, the price and where it’s shown. The series goes live straight away.', to: '#approved'},
+    {tone: 'warn', title: 'Request changes', text: 'Write what to fix. The series goes back to the creator, who fixes it and sends it again.', to: '#changes-requested'},
+    {tone: 'danger', title: 'Reject', text: 'Write why. The decision is final: the series can’t be sent again.', to: '#rejected'},
+  ]}
+/>
+
+<Screen
+  id="admin-review-approve"
+  type="browser"
+  wire="split"
+  url="/admin/review-queue"
+  title="Approve a series"
+  caption="Approving a creator’s new series: the reviewer confirms the free episodes, the price per episode and where it’s shown."
+  markers={[
+    {x: 42.4, y: 29.8, title: 'Free episodes', text: 'From the platform’s minimum up to the number of episodes. It starts with the creator’s proposal.'},
+    {x: 57.6, y: 29.8, title: 'Coin price per episode', text: 'Within the platform’s price limits (here 30 to 90 coins).'},
+    {x: 36, y: 40.7, title: 'Where it’s shown', text: 'Every region, or only the regions picked here.'},
+    {x: 38, y: 58.9, title: 'Approve', text: 'The series goes live straight away, with the episodes that were sent.'},
+    {x: 56.6, y: 65.7, title: 'Rights box', text: 'When the creator confirmed their rights, the declaration version and the address it came from.'},
+    {x: 28.1, y: 73.1, title: 'The item', text: 'Who sent it, how long it has waited, and who has it.'},
+  ]}
+/>
+
+To request changes or reject, the reviewer must write a reason (up to 1,000 characters). The creator sees it word for word, so make it specific: what's wrong, where, and what to do. For example: *Episode 3 shows a delivery app logo at 0:21. Please blur it.*
+
+Every decision is final for that submission, is recorded in the [audit log](../admin/system/audit-log.mdx), and reaches the creator by notice and email.
+
+## 7. What happens after the decision {#step-7}
+
+<StepInfo who="auto" done="The creator has the decision and its reason, by notice and by email." />
+
+### Approved: live straight away {#approved}
+
+- The series goes **live in the app at once**, with every episode that was sent. (An episode the team had already given a later release time waits for it.)
+- The free episodes, price and regions the reviewer confirmed apply.
+- The creator gets *Approved: …* by notice and email.
+- Episodes that weren't ready when the series was sent stay drafts. The creator sends them later as new episodes (step 8).
+
+Rarely, a series stays **Approved** instead of going live: see [Why is a series approved but not live?](#wf-approved-not-live)
+
+### Changes requested: back to the creator {#changes-requested}
+
+The series shows **Changes requested**. The reason is at the top of **Edit series**, in the series' **History**, and in a notice and email.
+
+| The creator can | The creator can't |
+|---|---|
+| Change the details, artwork, free episodes, price and regions. | Replace, rename or delete the episodes they sent: those stay in review. |
+| Upload new episodes. | Fix an episode's video themselves. They ask your team in **Messages**, and your team replaces it. |
+
+When it's fixed, the creator chooses **Submit for review** again. It arrives in the queue as a new item, and the reviewer sees the earlier reason.
+
+<Screen
+  id="creator-series-sent-back"
+  type="browser"
+  wire="editor"
+  url="/creator/titles/26"
+  title="A series sent back"
+  caption="A series sent back for changes: the reason in History, Submit for review to send it again, and its episodes still in review."
+  markers={[
+    {x: 30.6, y: 11.7, title: 'Changes requested', text: 'The series is back with the creator.'},
+    {x: 24.5, y: 23.1, title: 'Submit for review', text: 'Sends it again once it’s fixed. A new item reaches the team.'},
+    {x: 64.2, y: 23.1, title: 'Upload episodes', text: 'Takes new episodes. The ones in review can’t be replaced here.'},
+    {x: 72.9, y: 23.1, title: 'Edit series', text: 'Details, artwork, free episodes, price and regions, saved straight away. The reason shows at the top.'},
+    {x: 65.5, y: 38.5, title: 'Episodes in review', text: 'The episodes that were sent stay in review. The creator can’t replace, rename or delete them.'},
+    {x: 85.8, y: 82.9, title: 'The reason', text: 'Every decision and its reason, newest first, from the Review team.'},
+  ]}
+/>
+
+<details id="wf-replace-video">
+<summary><strong>How your team replaces an episode's video</strong></summary>
+
+Open <Path>Content › Titles</Path> › the series › **Episodes** tab › **Upload episodes**, and upload the new file with the same episode number. This needs the **Uploads** permission set to Edit. The creator can't do this themselves while the series is sent back: if they try, their file stays **Waiting** and the page doesn't say why.
+
+</details>
+
+### Rejected: final {#rejected}
+
+- The series can't be edited, sent again or deleted, and nobody can reopen it.
+- The creator sees the reason in **History** and gets *Not approved: …* by notice and email.
+- If the problem can be fixed, the creator starts a new series.
+
+### Later: taken out of the app {#unpublished}
+
+Your team can take a live series or episode out of the app with **Unpublish**, giving a reason. The creator is told by notice and email, and viewers who already unlocked episodes keep them. Only your team can put it back.
+
+## 8. The creator follows it and carries on {#step-8}
+
+<StepInfo who="creator" where={['Home', 'My series', 'Notices']} />
+
+### Where to see the status
+
+| Place | What it shows |
+|---|---|
+| **Home** | **Needs your attention**: drafts, series sent back and series not approved, each with its next step. The latest notices are below. |
+| **My series** | Every series with its status, and counts for Drafts, In review, Changes requested and Live. |
+| **The series page** | The status of the series and of each episode, and **History**: every change and decision with the reviewer's reason. Reviewers' names aren't shown. |
+| **Notices** and the bell | Every submission and decision. **Open** goes to the series. |
+| **Email** | Each decision, at the creator's contact email. |
+| **Messages** | A conversation with your team for anything else. Replies arrive here and by email. |
+
+### What each status means
+
+| Status | Means | The creator's next step |
+|---|---|---|
+| <Pill>Draft</Pill> | Only the creator can see it. | Upload episodes, then send it for review. |
+| <Pill tone="warn">In review</Pill> | Your team is checking it. It's locked. | Wait for the decision. |
+| <Pill tone="warn">Changes requested</Pill> | Sent back with a reason. | Fix it, then send it again. |
+| <Pill tone="accent">Approved</Pill> | Approved, not out yet. | A series normally goes live at once. An episode held for a release time waits for one. |
+| <Pill tone="live">Live</Pill> | Viewers can watch it. | Add episodes, set release times, propose changes. |
+| <Pill tone="danger">Rejected</Pill> | Final. | Start a new series if the problem can be fixed. |
+| <Pill tone="neutral">Unpublished</Pill> | Taken out of the app by your team. | Ask your team in **Messages**. |
+
+### What comes next on a live series
+
+<Steps>
+
+1. **Add new episodes.** Upload them, then choose **Submit new episodes**. Each episode is reviewed on its own, and it goes live as soon as it's approved, unless the creator chose **Hold them for my release times**.
+2. **Set release times** for held episodes: on the series' **Release times** page, or **Release schedule** in the menu. The earliest is 2 hours after approval.
+3. **Change the live series.** **Edit series** sends the changes to your team as an update. The series stays as it is until a reviewer approves the changes.
+4. **Fix an episode that was sent back** (for example with **Re-upload & resubmit**), then choose **Send for review again**.
+5. **Mark as complete** once every episode is out.
+
+</Steps>
+
+More: [Send for review](../creator/submit-for-review.mdx), [Release times](../creator/release-times.mdx), [My series](../creator/series.mdx).
+
+## Who's told, and how {#notices}
+
+| When | The creator gets | Your team gets |
+|---|---|---|
+| A series is sent for review | A notice (*"…" sent for review*) and an email (*Received for review: …*) | The count on the Review queue and the Dashboard. No email. |
+| It's approved | *Approved: …*, by notice and email | — |
+| Changes are requested | *Changes requested: …*, by notice and email | — |
+| It's rejected | *Not approved: …*, by notice and email | — |
+| It's unpublished | *Unpublished: …*, by notice and email | — |
+| The team changes where it's shown | A notice and an email | — |
+| The team changes a release time | A notice | — |
+| The creator writes in Messages | — | A bell alert for members who manage creators |
+
+Emails go out only when [email delivery](../admin/settings/email.mdx#email-delivery-smtp) is set up. Notices in the portal always appear.
+
+## Questions people ask {#faq}
+
+<details id="wf-how-long">
+<summary><strong>How long does a review take?</strong></summary>
+
+The team aims to decide within 24 hours. Nothing happens automatically when that passes: the item turns amber in the queue after 18 hours and red after 24, so it's easy to spot.
+
+</details>
+
+<details id="wf-take-back">
+<summary><strong>Can a creator take a series back after sending it?</strong></summary>
+
+No. Once it's sent, it stays in review until your team decides. If something's wrong, the creator can tell your team in **Messages**, and the reviewer can send it back.
+
+</details>
+
+<details id="wf-team-email">
+<summary><strong>Does the team get an email when something is sent?</strong></summary>
+
+No. New work shows as a count on the **Review queue** menu item and on the Dashboard under **Needs attention**. Of everything on this page, only a creator's message in **Messages** sends the team an alert.
+
+</details>
+
+<details id="wf-price-changed">
+<summary><strong>What if the reviewer changes the price or the free episodes?</strong></summary>
+
+The new values apply as soon as the series is approved, and the creator sees them on the series page. The approval notice and email don't mention the change, so it's worth telling the creator yourself. A change to where the series is shown does send the creator its own notice and email.
+
+</details>
+
+<details id="wf-not-ready">
+<summary><strong>What happens to episodes that weren't ready when the series was sent?</strong></summary>
+
+They stay drafts and aren't part of the review. Once the series is live, the creator sends them with **Submit new episodes**.
+
+</details>
+
+<details id="wf-fix-video">
+<summary><strong>The reviewer asked for a video fix. Why can't the creator replace it?</strong></summary>
+
+While a series is sent back, the episodes that were sent stay in review, and episodes in review can't be changed from the Creator Portal. Your team replaces the video instead ([how](#wf-replace-video)); then the creator sends the series again.
+
+</details>
+
+<details id="wf-waiting">
+<summary><strong>Why does an uploaded file stay “Waiting”?</strong></summary>
+
+Either the creator already has 10 episodes uploading or processing (start it again once some finish), or the episode it would replace is in review, approved or already out (your team can replace it). The page doesn't currently say which.
+
+</details>
+
+<details id="wf-approved-not-live">
+<summary><strong>Why is a series approved but not live?</strong></summary>
+
+It has an episode shorter than 45 seconds, usually a draft the creator uploaded but didn't send. Approval then stops at **Approved**, and nobody is told. To fix it, open the series in <Path>Content › Titles</Path>, delete that episode or use **Allow short episode** with a reason, then choose **Publish**. After that, its episodes need release times before they come out. See [Troubleshooting](../help/troubleshooting.mdx#creators-and-review).
+
+</details>
+
+<details id="wf-rejected-again">
+<summary><strong>Can a rejected series be sent again?</strong></summary>
+
+No. A rejection is final, and the series can't be reopened. If the problem can be fixed, the creator makes a new series.
+
+</details>
+
+<details id="wf-release-wording">
+<summary><strong>The approval message says “at its release time, or now”. When does a series go live?</strong></summary>
+
+Straight away. A series has no release time of its own; the wording covers episodes, which can wait for one.
+
+</details>
+
+## One-time setup for the platform team {#setup}
+
+Before the first creator signs in, check these once. Each one is explained in [Turn the portal on](../creator/overview.mdx#turn-the-portal-on-for-the-platform-team).
+
+<Steps>
+
+1. **Creator sign-in.** Add the Firebase web keys in <Path>Settings › Notifications</Path> › **Firebase**, add your domain to Firebase's **Authorized domains**, and turn on the sign-in methods.
+2. **Creator Terms.** Publish them in <Path>Settings › Legal pages</Path>. Until they're published, no creator can create a series.
+3. **Email.** Connect <Path>Settings › Email delivery (SMTP)</Path>. Invitations and decision emails depend on it.
+4. **Video processing.** Set it up in <Path>Settings › Storage & video</Path>. Until it works, the creator's upload page says *Uploads are paused*.
+5. **Creator limits.** Check the free episodes and price range in [Creator price limits](../admin/settings/payments-and-revenue.mdx#creator-price-limits), and the upload limits in <Path>Settings › Storage & video</Path>.
+6. **Reviewers.** Give at least one person the **Review queue** permission set to Edit ([Roles & access](roles-and-access.mdx#ready-made-roles)).
+
+</Steps>

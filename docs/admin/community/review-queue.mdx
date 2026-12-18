@@ -4,7 +4,7 @@ sidebar_label: "Review queue"
 description: "Decide creators' series, episodes and series updates, and resolve viewers' problem reports. Every decision is logged."
 ---
 
-Nothing a creator submits reaches viewers without a person's decision here. The **Review queue** also holds the **problem reports** viewers send from the player ("Video won't play", "Subtitles are wrong"…).
+Nothing a creator submits reaches viewers without a person's decision here. The **Review queue** also holds the **problem reports** viewers send from the player ("Video won't play", "Subtitles are wrong"…). For the whole path of a creator's series, both sides, see [the review workflow](../../getting-started/creator-review-workflow.mdx).
 
 <Access area="Review queue" view="See the queue" edit="Decide items" />
 
@@ -21,7 +21,7 @@ Nothing a creator submits reaches viewers without a person's decision here. The 
     {x: 29.8, y: 51.5, title: 'An item', text: 'Its name, who sent it and how long it has waited. Amber after 18 hours, red after 24.'},
     {x: 50, y: 65.7, title: 'Rights declaration', text: 'When and from where the creator declared their rights.'},
     {x: 46.4, y: 77.1, title: 'Details', text: 'Synopsis, age rating, categories, free episodes, coin price and where it’s shown; the episodes are below.'},
-    {x: 88.9, y: 54.9, title: 'Approve', text: 'Confirm free episodes, price and regions; it goes live at its release time.'},
+    {x: 88.9, y: 54.9, title: 'Approve', text: 'Confirm free episodes, price and regions. A series goes live straight away.'},
     {x: 88.9, y: 59.9, title: 'Request changes', text: 'Sends it back with your reason, which the creator sees.'},
     {x: 88.9, y: 64.9, title: 'Reject', text: 'It won’t go live. Needs a reason.'},
     {x: 88.9, y: 81.9, title: 'Assign to me', text: 'So two reviewers don’t watch the same item.'},
@@ -32,14 +32,16 @@ Nothing a creator submits reaches viewers without a person's decision here. The 
 
 | Type | What it is |
 |---|---|
-| **Series** | A creator's new series, sent with its ready episodes. |
+| **Series** | A creator's new series, sent with its ready episodes. A series sent again after changes arrives as a new item. |
 | **Episodes** | New episodes of a creator's live series, each on its own. |
 | **Series updates** | Proposed changes to a live series' details. The series stays live as it is until you approve. |
 | **Reports** | Problem reports from viewers in the player. |
 
 ## Take an item
 
-Choose **Assign to me** so two reviewers don't watch the same item. If someone else holds it and can't finish, **Take over** (recorded in the audit log). Keyboard shortcuts are listed at the top: move between items, approve and reject.
+Choose **Assign to me** so two reviewers don't watch the same item. An item someone else holds can't be decided until you **Take over** (recorded in the audit log). Keyboard shortcuts are listed at the top: **J** and **K** move between items, **A** approves, **R** rejects.
+
+Creators' submissions don't send the team an email or a push. The number of open items shows on the **Review queue** menu item and on the Dashboard under **Needs attention**.
 
 Aim for a decision within **24 hours**: items turn **amber after 18 hours** and **red after 24**.
 
@@ -47,9 +49,9 @@ Aim for a decision within **24 hours**: items turn **amber after 18 hours** and 
 
 | Decision | What happens |
 |---|---|
-| **Approve** | A **series**: confirm the **free episodes** and the **coin price per episode** (both within the limits in <Path>Settings › Payments › Creator price limits</Path>) and **where it's shown**. It goes live at its release time, or now if none is set. An **episode**: it goes live at its release time, or now. |
-| **Request changes** | Your reason (up to 1,000 characters) goes to the creator, who can fix it and send it again. |
-| **Reject** | Your reason goes to the creator. It won't go live. |
+| **Approve** | A **series**: confirm the **free episodes** (from the minimum in <Path>Settings › Payments › Creator price limits</Path> up to the number of episodes), the **coin price per episode** (within the same limits) and **where it's shown**. It goes live straight away, with the episodes sent with it; an episode you already gave a later release time waits for it. An **episode**: it goes live at once, unless the creator held it for their own release time; then it waits until they set one. |
+| **Request changes** | Your reason (up to 1,000 characters) goes to the creator, who can fix it and send it again. For a series, the episodes they sent stay in review, so they can't replace a video themselves. If your reason is about a video, replace it on the title's **Upload episodes** (<Path>Content › Titles</Path> › the title › **Episodes** tab), which needs **Uploads** (Edit). |
+| **Reject** | Your reason (up to 1,000 characters) goes to the creator. It's final: a rejected series can't be changed or sent again. |
 | **Unpublish** | Takes a live series or episode out of the app at once, with a reason. Viewers who unlocked it keep it. |
 
 For a **series update**, a table compares each changed field, **Now** and **Proposed**: name, subtitle, kicker, schedule line, audio languages, synopsis, categories, age rating, poster, banner, free episodes, coin price and regions. Approving applies them; requesting changes or rejecting leaves the series as it is.
@@ -57,6 +59,8 @@ For a **series update**, a table compares each changed field, **Now** and **Prop
 If you change where a creator's series is shown, the creator gets a notice and an email saying where.
 
 Every decision leaves a notice in the creator's portal and sends them an email, and is recorded in the audit log. **Earlier decisions** on the same work are listed under each item. A reviewer can't approve a title they own as a creator.
+
+If a series stays **Approved** instead of going live, it has a short episode without a reason: see [Troubleshooting](../../help/troubleshooting.mdx#creators-and-review).
 
 :::tip[Check the rights declaration]
 Every creator submission records a **rights declaration**: when it was made, from which address, and the declaration version. If an item has none, ask the creator to declare their rights before you approve.

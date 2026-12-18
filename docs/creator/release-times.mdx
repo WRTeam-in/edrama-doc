@@ -1,7 +1,7 @@
 ---
 title: "Release times"
 sidebar_label: "Release times"
-description: "Choose when each approved episode drops, schedule a run of episodes, set your time zone, and hold new episodes for your times."
+description: "Choose when each approved episode drops, see where each episode stands, schedule a run of episodes, set your time zone, and hold new episodes for your times."
 ---
 
 You decide when your approved episodes drop. Times are shown and picked in **your time zone**.
@@ -10,17 +10,18 @@ You decide when your approved episodes drop. Times are shown and picked in **you
   id="creator-release-times"
   type="browser"
   wire="list"
-  url="/creator/titles/13/releases"
+  url="/creator/titles/26/releases"
   title="Release times"
-  caption="Release times for one series: Schedule episodes, the time zone, the rule, and the approved episodes with their release time and earliest allowed time."
+  caption="Release times for one series: Schedule episodes, the time zone and the rule at the top, cards that show where each episode stands, and the episodes not out yet."
   markers={[
-    {x: 78.8, y: 13.6, title: 'Schedule episodes', text: 'Approved episodes in a range drop one a day at the same time.'},
-    {x: 91.5, y: 13.6, title: 'Time zone', text: 'Times you already set stay at the same moment.'},
-    {x: 46.9, y: 19.8, title: 'The rule', text: 'The earliest is 2 hours after the review team approves the episode (the platform sets this).'},
-    {x: 60.4, y: 38.6, title: 'A release time', text: 'In your time zone. The episode goes out at that moment.'},
-    {x: 60.4, y: 44.3, title: 'Not set', text: '“Not set: waiting for your time” until you pick one.'},
-    {x: 78.8, y: 44.3, title: 'Earliest allowed', text: 'No release time can be earlier than this.'},
-    {x: 90.5, y: 38.6, title: 'Set time / Clear', text: 'Pick a time no earlier than Earliest allowed, or clear it.'},
+    {x: 80.6, y: 12.4, title: 'Schedule episodes', text: 'Approved episodes in a range drop one a day at the same time.'},
+    {x: 91.6, y: 12.4, title: 'Time zone', text: 'Times you already set stay at the same moment.'},
+    {x: 45.7, y: 21.2, title: 'The rule', text: 'The earliest is 2 hours after the review team approves the episode (the platform sets this).'},
+    {x: 33.5, y: 36.0, title: 'Where each episode stands', text: 'Needs a time, Scheduled, In review and Not sent. Choose a card to list only those episodes; choose it again to list them all.'},
+    {x: 73.8, y: 59.0, title: 'A release time', text: 'In your time zone. The episode goes out at that moment.'},
+    {x: 84.4, y: 59.0, title: 'Earliest allowed', text: 'No release time can be earlier than this.'},
+    {x: 92.7, y: 59.0, title: 'Set time / Clear', text: 'Pick a time no earlier than Earliest allowed. The × beside it clears the time.'},
+    {x: 64.5, y: 64.1, title: 'Not approved yet', text: 'A draft has no release time. It can have one once the review team approves it.'},
   ]}
 />
 
@@ -30,12 +31,23 @@ You decide when your approved episodes drop. Times are shown and picked in **you
 
 1. Open the series and choose **Release times** (or **Release schedule** in the menu for every series at once).
 2. On an approved episode, choose **Set time**.
-3. Pick the date and time. The earliest you can pick is shown.
-4. Save. It reads *Episode 7 drops 12 Dec, 20:00 (Asia/Kolkata)*.
+3. Pick the date and time. The dialog names your time zone and the earliest time you can pick.
+4. Choose **Submit**. A message confirms it, for example *Episode 7 drops Sat 19 Dec, 6:00 PM (UTC).*
 
 </Steps>
 
-**Clear** removes a time: the episode stays approved and waits until you set a new one.
+**Clear** (the **×** beside **Set time**, on an episode that has a time) removes the time once you confirm. The episode stays approved and waits until you set a new one. Until then it reads *Not set: waiting for your time*.
+
+## Where each episode stands {#where-each-episode-stands}
+
+On a series' **Release times** page, four cards count its episodes that aren't out yet. Choose a card to list only those episodes; choose it again to list them all. The cards show while the series has an episode that isn't out.
+
+| Card | What it counts |
+|---|---|
+| **Needs a time** | Approved episodes with no release time: *Approved, up to you*. It turns amber while any episode waits for you. |
+| **Scheduled** | Approved episodes with a release time: they drop at the time set. |
+| **In review** | Episodes with the review team. |
+| **Not sent** | Drafts, and episodes sent back or not approved. |
 
 ## Schedule a run
 

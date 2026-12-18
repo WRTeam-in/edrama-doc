@@ -37,7 +37,6 @@ Sources reviewed: the Admin Panel (`htdocs/SortDrama`, Laravel 13 / Filament 5, 
 | Player "More" button | Placed at the top right of the player wireframe. The code confirms the side buttons (like, comments, episodes, share) and gestures, not the More button's position. | On a device. |
 | App notification switch defaults | Drop alerts, replies and offers assumed on for new accounts; set by the server. | In the app. |
 | Me tab rows | Order and presence inferred from `me_screen.dart` string keys. | In the app. |
-| Creator Portal menu | Order inferred from each page's `navigationSort`. | In the portal. |
 | Panel URLs in screenshot frames | Most come from page slugs; record IDs (such as `/admin/titles/12/edit`) are illustrative. | — |
 | Store product IDs | The seeded defaults (`coins_300_first`, `com.edrama.app.coins.*`, `vip` with base plans) are documented as examples; buyers use their own. | — |
 | AI Studio models and prices | Code defaults (`gemini-nano-banana-2.1`, `gemini-3-pro-image`, `gemini-omni-1.2-flash` and their prices). Google changes these often. | Google's current model IDs and pricing. |
@@ -73,7 +72,40 @@ Mobile App Setup was compared again against the other document and checked again
 - **Sidebar:** grouped as First build, Make it yours, Connect services and Release, in the order the steps must be done. No page was removed.
 - **From outside the code:** store rules (Play's closed-testing requirement for new personal accounts, App Store screenshot sizes, review times, fees) are Google's and Apple's current published rules and can change. Firebase's Apple-on-Android setup follows Firebase's own guide. The common-guide links were checked to load.
 
-## 7. Before publishing these docs
+## 7. Creator review workflow (December 2026)
+
+The new page [Creator review workflow](docs/getting-started/creator-review-workflow.mdx) follows a creator's series from sign-in to the review decision and what comes after, on both sides. It was written from the Admin Panel source (the Creator Portal pages, `CreatorSubmissionService`, `ReviewDecisionService`, `TitleStatusService`, `EpisodeService`, the notices and `lang/en`). Then the whole workflow was run end to end in an isolated copy:
+
+- A test creator was invited, signed in, created two series, uploaded six episodes and sent them for review.
+- The Owner requested changes, approved one series and rejected another.
+- The creator sent a series again, sent new episodes with and without the hold switch, and set release times.
+
+The feature tests for creator submissions, re-uploads, release times, series and the review queue passed in that copy. The new and recaptured screenshots are listed in `SCREENSHOTS.md`.
+
+**Corrections to existing pages** (the code and the running app disagreed with them):
+
+- An approved series goes **live straight away** with the episodes that were sent. Only new episodes sent later can be held for the creator's release times.
+- **Rejected is final**: the series can't be edited or sent again, and takes no episodes.
+- The rights are confirmed **each time the series is sent for review**, not when it's created. The series field is **Title**, not Name.
+- In a series **sent back for changes**, the episodes that were sent stay **In review**. The creator can change the details, artwork, free episodes, price and regions, and upload new episodes, but can't replace, rename or delete those episodes.
+- A series sent again arrives in the Review queue as a **new item** that shows the earlier decisions.
+- The team gets **no email or push** for new review items; only the Review queue count and the Dashboard show them.
+- Release times: a series' page has cards for where each episode stands, and the Set time dialog's button is **Submit**.
+
+**App behaviour the product team may want to look at.** These are documented as the app behaves today, not as it perhaps should:
+
+| Behaviour | Detail |
+|---|---|
+| A creator can't fix a video in a sent-back series | The sent episodes stay In review, so the portal offers no way to replace their videos. The team has to replace them. |
+| Uploads refused without a message | On Upload episodes, a file for a locked episode, or beyond 10 at once, stays **Waiting** and nothing says why. `startUploadAction` doesn't catch the `ValidationException` that `startQueued` throws (error key `queue`), and no view shows that key. Uploading to one episode does show a message. |
+| Approval can stop at Approved without telling anyone | `ReviewDecisionService::approveSeries` catches a `TitleException` from going live (for example an unsent draft shorter than 45 seconds) and only logs it. The series stays Approved and its episodes aren't released. |
+| Approval notice wording | The creator's notice says the series "goes live at its release time, or now if you didn't set one", but a series has no release time of its own. |
+| Changed terms not mentioned | If the reviewer changes the price or the free episodes when approving, the approval notice doesn't say so. |
+| No notice for a series update | Sending an update to a live series gives the creator no notice or email (other submissions do). |
+| No team alert for new submissions | Only creator messages ring the team's bell. |
+| Episode names repeated | An episode with the default name reads "Episode 7 · Episode 7" in lists. |
+
+## 8. Before publishing these docs
 
 - Optionally replace the screenshots with your own branding and content, and add the VIP page from a real phone (`SCREENSHOTS.md`).
 - Confirm the items in sections 1, 3 and 4.

@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting"
 sidebar_label: "Troubleshooting"
-description: "Symptoms, their causes and the fix, for the server, video, money, notifications and the app."
+description: "Symptoms, their causes and the fix, for the server, video, money, notifications, creators and review, and the app."
 ---
 
 Find the symptom, check the likely cause, apply the fix. Most problems show up first on <Path>System › System</Path>: start there.
@@ -61,6 +61,20 @@ Find the symptom, check the likely cause, apply the fix. Most problems show up f
 | Pushes arrive late | Quiet hours or the daily cap. | Expected; adjust in Settings › Notifications. |
 | No emails at all | Mailer writes to the log. | Add an SMTP server; **Send test email**. |
 | Emails in spam | Missing SPF/DKIM/DMARC. | Add them for your sending domain. |
+
+## Creators and review {#creators-and-review}
+
+The whole journey, step by step, is in [Creator review workflow](../getting-started/creator-review-workflow.mdx).
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| A series was approved but isn't live | Approval stops at **Approved** when the series isn't ready to publish, usually because an episode is shorter than 45 seconds (often a draft the creator didn't send). Nobody is told. | Open the series in <Path>Content › Titles</Path> and choose **Publish**. If it's refused, the message names what's missing. For a short episode, delete it, or use **Allow short episode** with a reason on the **Episodes** tab. After publishing, the episodes need release times before they come out: the creator sets them in **Release times**. |
+| The creator can't replace a video the reviewer asked to fix | In a series sent back for changes, the episodes that were sent stay **In review**, so the creator can't change them. | Your team replaces it: open the series in <Path>Content › Titles</Path> › **Episodes** tab › **Upload episodes** (needs Uploads Edit). Then the creator sends the series again. |
+| A file stays **Waiting** on the creator's Upload episodes page | The episode can't take a video now (it's in review, approved or out), or 10 uploads are already running. The page doesn't say why. | Start it again once some uploads finish. For a locked episode, upload it as a new episode, or your team replaces the video. |
+| Nobody noticed a new submission | New review items send the team no email or push. | Check <Path>Community › Review queue</Path> often: the menu shows how many wait, and the Dashboard shows how long the oldest has waited. |
+| **Send for review** stays greyed out for the creator | Something still blocks the series: no ready episode of at least 45 seconds, fewer episodes than free episodes, no age rating, or the rights box isn't ticked. | The dialog lists each problem with a button that leads to the fix. |
+| The invite email never arrived | Email delivery isn't set up, so no email went out (the panel said so). | Add your SMTP server in <Path>Settings › Email delivery (SMTP)</Path>, then choose **Resend invite** on the creator's row in <Path>Community › Creators</Path>. |
+| *Creator sign-in isn't set up yet* on `/creator` | The Firebase web keys are missing. | Add the **Web API key** and **Auth domain** in <Path>Settings › Notifications</Path> › **Firebase** ([Turn the portal on](../creator/overview.mdx#turn-the-portal-on-for-the-platform-team)). |
 
 ## The app
 

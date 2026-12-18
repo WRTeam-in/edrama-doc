@@ -1,0 +1,255 @@
+/*
+ * The journey map, the step signpost and the decision cards.
+ * Gold is the creator and the Creator Portal, green is the review team and the Admin Panel:
+ * the same colours as the panel label on <Path> chips, so the code is learnt once.
+ */
+
+/* ---------- Lane colours ---------- */
+.lane_creator {
+  --lane-ink: #7a5718;
+  --lane-solid: #8a6a2a;
+  --lane-on: #fff8ea;
+  --lane-tint: rgba(241, 221, 179, 0.34);
+  --lane-tag: rgba(241, 221, 179, 0.7);
+  --lane-border: rgba(138, 106, 42, 0.22);
+  --lane-idle: rgba(138, 106, 42, 0.42);
+}
+.lane_team {
+  --lane-ink: #4a7300;
+  --lane-solid: #c6eb3b;
+  --lane-on: #0a0a0b;
+  --lane-tint: rgba(198, 235, 59, 0.16);
+  --lane-tag: rgba(198, 235, 59, 0.42);
+  --lane-border: rgba(74, 115, 0, 0.2);
+  --lane-idle: rgba(74, 115, 0, 0.4);
+}
+.lane_auto {
+  --lane-ink: var(--ed-content-2);
+  --lane-solid: var(--ed-muted);
+  --lane-on: var(--ed-surface);
+  --lane-tint: var(--ed-surface);
+  --lane-tag: var(--ed-surface-muted);
+  --lane-border: var(--ed-border);
+  --lane-idle: var(--ed-border);
+}
+[data-theme='dark'] .lane_creator {
+  --lane-ink: #f1ddb3;
+  --lane-solid: #f1ddb3;
+  --lane-on: #1c1407;
+  --lane-tint: rgba(241, 221, 179, 0.06);
+  --lane-tag: rgba(241, 221, 179, 0.16);
+  --lane-border: rgba(241, 221, 179, 0.16);
+  --lane-idle: rgba(241, 221, 179, 0.34);
+}
+[data-theme='dark'] .lane_team {
+  --lane-ink: #c6eb3b;
+  --lane-solid: #c6eb3b;
+  --lane-on: #0a0a0b;
+  --lane-tint: rgba(198, 235, 59, 0.055);
+  --lane-tag: rgba(198, 235, 59, 0.16);
+  --lane-border: rgba(198, 235, 59, 0.16);
+  --lane-idle: rgba(198, 235, 59, 0.32);
+}
+
+/* Outcome tones, as the status pills use them. */
+.out_live { --tone: var(--ed-success); --tone-tint: rgba(75, 221, 162, 0.16); }
+.out_warn { --tone: var(--ed-warning); --tone-tint: rgba(255, 178, 63, 0.18); }
+.out_danger { --tone: var(--ed-error); --tone-tint: rgba(255, 77, 94, 0.14); }
+
+/* ---------- Journey map ---------- */
+.journey {
+  --col-gap: 0.85rem;
+  --pad: 0.8rem;
+  --badge: 2.35rem;
+  --dot-y: calc(0.6rem + var(--badge) / 2);
+  --track-x: calc(var(--pad) + var(--badge) / 2);
+  --arrow-in: 1.9rem;
+  --creator-ink: #7a5718;
+  --team-ink: #4a7300;
+  container: journey / inline-size;
+  margin: 1.8rem 0 2.4rem;
+}
+[data-theme='dark'] .journey { --creator-ink: #f1ddb3; --team-ink: #c6eb3b; }
+
+.board { position: relative; }
+.laneBg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(50% - var(--col-gap) / 2);
+  border-radius: 18px;
+  background: var(--lane-tint);
+  border: 1px solid var(--lane-border);
+}
+.laneLeft { left: 0; }
+.laneRight { right: 0; }
+
+.heads,
+.journey .row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+}
+.head { display: flex; flex-direction: column; padding: 1rem var(--pad) 0.55rem; }
+.headName { font-family: var(--ed-display); font-style: italic; font-size: 1.6rem; line-height: 1.1; color: var(--lane-ink); }
+.headPlace { font-size: 0.83rem; color: var(--ed-muted); margin-top: 0.1rem; }
+
+.journey .rows { list-style: none; margin: 0; padding: 0 0 0.9rem; }
+.journey .row { margin: 0 !important; padding: 0; }
+
+.cell { position: relative; padding: 0.6rem var(--pad); min-width: 0; }
+
+/* Each cell draws its piece of the lane's line: above its dot and below it. */
+.seg { position: absolute; left: calc(var(--track-x) - 1px); width: 2px; pointer-events: none; }
+.up { top: 0; height: var(--dot-y); }
+.down { top: var(--dot-y); bottom: 0; }
+.seg_none { display: none; }
+.seg_active { background: var(--lane-ink); }
+.seg_idle { background: repeating-linear-gradient(to bottom, var(--lane-idle) 0 4px, transparent 4px 9px); }
+
+.station {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  border-radius: 12px;
+  color: var(--ed-content) !important;
+  text-decoration: none !important;
+}
+.station:focus-visible { outline: 2px solid var(--lane-ink); outline-offset: 4px; }
+.badge {
+  flex: none;
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--ed-display);
+  font-style: italic;
+  font-size: 1.32rem;
+  line-height: 1;
+  padding-right: 0.08em;
+  background: var(--lane-solid);
+  color: var(--lane-on);
+}
+.body { display: flex; flex-direction: column; gap: 0.12rem; min-width: 0; padding-top: 0.28rem; }
+.title { font-weight: 600; font-size: 0.98rem; line-height: 1.3; text-wrap: balance; }
+.station:hover .title { text-decoration: underline; text-decoration-color: var(--lane-ink); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.text { font-size: 0.86rem; line-height: 1.45; color: var(--ed-content-2); text-wrap: pretty; }
+.tag { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* The other side of a hand-off: a small ring on the line, and the arrow that crosses between the lanes. */
+.half { position: relative; display: flex; gap: 0.75rem; align-items: flex-start; }
+.ring { position: relative; z-index: 1; flex: none; width: var(--badge); height: var(--badge); display: grid; place-items: center; }
+.ring::before { content: ''; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--ed-surface); border: 2px solid var(--lane-ink); }
+.halfText { font-size: 0.88rem; font-weight: 500; line-height: 1.45; color: var(--ed-content); text-wrap: pretty; }
+/* The creator's side of a hand-off keeps room on its right for the arrow. */
+.row_handoff .lane_creator,
+.row_return .lane_creator { padding-right: calc(var(--arrow-in) + 0.5rem); }
+.arrow {
+  position: absolute;
+  top: calc(var(--badge) / 2 - 1px);
+  left: calc(-1 * (var(--pad) + var(--col-gap) + var(--arrow-in)));
+  width: calc(var(--pad) + var(--col-gap) + var(--arrow-in) + var(--badge) / 2 - 0.72rem);
+  height: 2px;
+}
+.arrow::after { content: ''; position: absolute; top: -4px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.arrowOn { background: linear-gradient(to right, var(--creator-ink), var(--team-ink)); }
+.arrowOn::after { right: -2px; border-left: 8px solid var(--team-ink); }
+.arrowBack { background: linear-gradient(to left, var(--team-ink), var(--creator-ink)); }
+.arrowBack::after { left: -2px; border-right: 8px solid var(--creator-ink); }
+
+/* What the waiting side is doing meanwhile. */
+.note {
+  position: relative;
+  display: block;
+  padding: 0.3rem 0 0.3rem calc(var(--badge) + 0.75rem);
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--ed-muted);
+}
+
+.outcomes { display: flex; flex-direction: column; gap: 0.32rem; margin-top: 0.5rem; }
+.outcome { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.85rem; line-height: 1.4; color: var(--ed-content-2); }
+.outcome strong { color: var(--ed-content); font-weight: 600; }
+.outcomeIcon { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.02rem; border-radius: 50%; display: grid; place-items: center; color: var(--tone); background: var(--tone-tint); }
+
+.caption { margin-top: 0.75rem; font-size: 0.85rem; line-height: 1.5; color: var(--ed-muted); text-wrap: pretty; }
+
+/* A narrow column: one list, each step tagged with who does it. */
+@container journey (max-width: 560px) {
+  .laneBg,
+  .heads,
+  .quiet,
+  .arrow,
+  .seg,
+  .legend { display: none; }
+  .journey .row { grid-template-columns: minmax(0, 1fr); }
+  .row_return .lane_team { order: -1; }
+  .cell,
+  .row_handoff .lane_creator,
+  .row_return .lane_creator { padding: 0.5rem 0; }
+  .cell::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--badge) / 2 - 1px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--ed-border);
+  }
+  .journey .row:first-child .cell:first-child::before { top: calc(0.5rem + var(--badge) / 2); }
+  .journey .row:last-child .cell:first-child::before { bottom: auto; height: calc(0.5rem + var(--badge) / 2); }
+  .tag {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.6;
+    background: var(--lane-tag);
+    color: var(--lane-ink);
+  }
+  .body { padding-top: 0; }
+}
+
+/* ---------- Step signpost ---------- */
+.info {
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.75rem 1rem 0.8rem;
+  border-radius: 12px;
+  background: var(--lane-tint);
+  border: 1px solid var(--lane-border);
+  border-left: 4px solid var(--lane-ink);
+}
+.infoTop { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.6rem; }
+.infoWho { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; font-size: 0.92rem; color: var(--lane-ink); }
+.infoDot { width: 0.62rem; height: 0.62rem; border-radius: 50%; background: var(--lane-solid); }
+.info .infoDone { margin: 0.5rem 0 0; font-size: 0.92rem; line-height: 1.5; color: var(--ed-content-2); }
+.infoDoneLabel { font-weight: 600; color: var(--ed-content); margin-right: 0.2rem; }
+
+/* ---------- Decisions ---------- */
+.decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 0.8rem; margin: 1.3rem 0 1.7rem; }
+.decision {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.05rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--ed-border);
+  border-top: 3px solid var(--tone);
+  background: var(--ed-surface);
+  color: var(--ed-content) !important;
+  text-decoration: none !important;
+  transition: border-color 0.2s;
+}
+.decision:hover { border-color: var(--tone); }
+.decision:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
+.decisionIcon { width: 2rem; height: 2rem; margin-bottom: 0.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--tone-tint); color: var(--tone); }
+.decisionTitle { font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.decisionText { font-size: 0.88rem; line-height: 1.5; color: var(--ed-content-2); }
+.decisionAfter { margin-top: auto; padding-top: 0.45rem; font-size: 0.82rem; line-height: 1.45; color: var(--ed-muted); }

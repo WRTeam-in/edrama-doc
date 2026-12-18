@@ -1,12 +1,13 @@
 # Screenshots
 
-62 annotated screens: **61 real screenshots** and 1 wireframe. Each file is `static/img/screens/<id>.webp`; see README › Screenshots to replace one.
+65 annotated screens: **64 real screenshots** and 1 wireframe. Each file is `static/img/screens/<id>.webp`; see README › Screenshots to replace one.
 
 ## How they were captured
 
 - **Admin Panel, Creator Portal and installer**: from the eDrama Admin Panel source, run as an isolated copy (its own SQLite database, never the live project) filled with the built-in demo data, in a 1600 px wide browser, light *Paper* theme. Every numbered marker was placed on the centre of the real on-screen element it describes, then checked by eye. Local paths and IP addresses were replaced with what a production server shows (`/var/www/edrama`, `admin.your-domain.com`, `203.0.113.24`).
 - **Creator Portal**: signed in as the demo creator *Amara Okafor*. A few demo records were added in the copy so the screens aren't empty: three approved episodes waiting for release times, three months of creator revenue with one payout.
 - **Viewer app**: the eDrama app built from its source and run on an Android emulator (1080 × 2400) as a guest against the WRTeam demo server, with a clean status bar. Markers were placed from the app's accessibility tree. For the player, the copy was built with `AppConfig.protectScreen = false`, because the shipped app blocks screenshots of the player.
+- **Creator review workflow** (December 2026): `creator-submit-review`, `admin-review-approve` and `creator-series-sent-back` were captured while running the whole workflow end to end in the isolated copy, as a test creator, *Priya Nair*, with the series *After the Last Train* and *Rooftop Season*, and as the Owner on the Admin side. `creator-sign-in`, `creator-release-times` (Priya's *After the Last Train*) and `creator-home` (Amara Okafor) were captured again at the same time, because the portal had changed: the sign-in page's Admin Panel link, the Release times page's state cards, and Followers and Messages in the menu.
 - Full-page captures (taller than 16:10) scroll inside their frame on the page.
 
 ## Still a wireframe
@@ -35,6 +36,7 @@
 | `admin-overview` | browser | Admin Panel | 1600 × 1000 | 9 | The Admin Panel (`docs/admin/overview.mdx`) |
 | `admin-push` | browser | Admin Panel | 1600 × 1000 | 9 | Push notifications (`docs/admin/audience/push.mdx`) |
 | `admin-release-schedule` | browser | Admin Panel | 1600 × 1000 | 8 | Release schedule (`docs/admin/content/release-schedule.mdx`) |
+| `admin-review-approve` | browser | Admin Panel | 1600 × 1000 | 6 | Creator review workflow (`docs/getting-started/creator-review-workflow.mdx`) |
 | `admin-review-queue` | browser | Admin Panel | 1600 × 1000 | 9 | Review queue (`docs/admin/community/review-queue.mdx`) |
 | `admin-rewards` | browser | Admin Panel | 1600 × 1000 | 8 | Monetization › Ads, Rewards and Fair-play rules (`docs/admin/money/ads-and-rewards.mdx`) |
 | `admin-settings` | browser | Admin Panel | 1600 × 1000 | 4 | Settings (`docs/admin/settings/overview.mdx`) |
@@ -75,9 +77,11 @@
 | `creator-home` | browser | Creator Portal | 1600 × 1000 | 8 | The Creator Portal (`docs/creator/overview.mdx`) |
 | `creator-my-series` | browser | Creator Portal | 1600 × 1000 | 6 | My series (`docs/creator/series.mdx`) |
 | `creator-new-series` | browser | Creator Portal | 1600 × 3088 | 8 | Create and edit a series (`docs/creator/create-series.mdx`) |
-| `creator-release-times` | browser | Creator Portal | 1600 × 1000 | 7 | Release times (`docs/creator/release-times.mdx`) |
+| `creator-release-times` | browser | Creator Portal | 1600 × 1000 | 8 | Release times (`docs/creator/release-times.mdx`) |
 | `creator-series-page` | browser | Creator Portal | 1600 × 1260 | 8 | My series (`docs/creator/series.mdx`) |
-| `creator-sign-in` | browser | Creator Portal | 1600 × 1000 | 8 | Becoming a creator (`docs/creator/becoming-a-creator.mdx`) |
+| `creator-series-sent-back` | browser | Creator Portal | 1600 × 1355 | 6 | Creator review workflow (`docs/getting-started/creator-review-workflow.mdx`) |
+| `creator-sign-in` | browser | Creator Portal | 1600 × 1000 | 9 | Becoming a creator (`docs/creator/becoming-a-creator.mdx`) |
 | `creator-stats` | browser | Creator Portal | 1600 × 1000 | 6 | Stats (`docs/creator/stats.mdx`) |
+| `creator-submit-review` | browser | Creator Portal | 1600 × 1000 | 4 | Creator review workflow (`docs/getting-started/creator-review-workflow.mdx`) |
 | `creator-upload` | browser | Creator Portal | 1600 × 1000 | 9 | Upload episodes (`docs/creator/upload-episodes.mdx`) |
 | `installer-requirements` | browser | Web installer | 1600 × 1228 | 8 | Web installer (`docs/installation/web-installer.mdx`) |

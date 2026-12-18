@@ -79,6 +79,11 @@
     "w": 1600,
     "h": 1000
   },
+  "admin-review-approve": {
+    "src": "admin-review-approve.webp",
+    "w": 1600,
+    "h": 1000
+  },
   "admin-review-queue": {
     "src": "admin-review-queue.webp",
     "w": 1600,
@@ -284,6 +289,11 @@
     "w": 1600,
     "h": 1260
   },
+  "creator-series-sent-back": {
+    "src": "creator-series-sent-back.webp",
+    "w": 1600,
+    "h": 1355
+  },
   "creator-sign-in": {
     "src": "creator-sign-in.webp",
     "w": 1600,
@@ -291,6 +301,11 @@
   },
   "creator-stats": {
     "src": "creator-stats.webp",
+    "w": 1600,
+    "h": 1000
+  },
+  "creator-submit-review": {
+    "src": "creator-submit-review.webp",
     "w": 1600,
     "h": 1000
   },

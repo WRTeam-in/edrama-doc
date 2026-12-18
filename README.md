@@ -80,6 +80,9 @@ Pages are Markdown (MDX). These components work on any page without importing th
 | `<DomainInput />` and `<ServerUrl path="/api/v1/…" />` | The reader types their Admin Panel domain once; every `ServerUrl` on the site shows their real address with a **Copy** button. Add `inline` for use inside a sentence. |
 | `<Checklist id="…">` › `<ChecklistGroup title="…">` › `<ChecklistItem id="…">` | A checklist with a progress ring whose ticks are saved in the browser. Item ids must stay the same, or saved ticks are lost. Put each tag on its own line with blank lines between. |
 | `<EarningsCalculator />` | The creator earnings calculator. |
+| `<Journey lanes={…} steps={[…]} idle={…} caption="…" legend="…" />` | The two-lane journey map on *Creator review workflow*: the creator in gold, the review team in green. A step is `{lane, title, text, to}`, where `lane` is `creator`, `team`, `handoff` (passes the work to the team; `receive` names what the team sees) or `return` (passes it back; `send` and `outcomes`). Each lane's line is solid while that side works and dashed while it waits. On a narrow screen it becomes one labelled line. |
+| `<StepInfo who="creator" where="My series › New series" done="…" />` | The strip at the start of a step: who does it (`creator`, `team` or `auto`), where (a menu path, or a list of them) and when the step is done. |
+| `<Decisions items={[{tone, title, text, to}]} />` | Decision cards with a coloured top edge; `tone` is `live`, `warn` or `danger`. |
 | `:::tip`, `:::note`, `:::warning`, `:::danger` | Coloured notes. |
 
 FAQ entries use `<details id="…">` and get a **Share** button that copies a direct link. Put `<details>` and `<summary>` on separate lines.

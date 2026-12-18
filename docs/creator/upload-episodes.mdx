@@ -4,7 +4,7 @@ sidebar_label: "Upload episodes"
 description: "Upload episode files to your series, add a YouTube video, upload subtitles, and check each episode is ready to send."
 ---
 
-Open a series and choose **Upload episodes**, or use **Upload episodes** in the menu and pick the series. A series takes uploads while it's a **draft**, **sent back for changes**, or **live**.
+Open a series and choose **Upload episodes**, or use **Upload episodes** in the menu and pick the series. A series takes uploads while it's a **draft**, **sent back for changes**, or **live**. While it's in review, approved, rejected or unpublished, the page says it takes no episodes.
 
 <Screen
   id="creator-upload"
@@ -30,9 +30,10 @@ Open a series and choose **Upload episodes**, or use **Upload episodes** in the 
 
 <Steps>
 
-1. Drag your files onto the page, or choose them. **MP4, MOV or MKV.**
-2. Check each file's **episode number**: it's read from the file name (`EP07`, or the first number that isn't a year). Type it if it's missing.
-3. Upload. Keep the page open until the files are sent. If your connection drops, the upload carries on where it stopped.
+1. Drag your files onto the page, or choose them. **MP4, MOV or MKV**, up to 50 in the list at a time.
+2. Check each file's **episode number**: it's read from the file name (`EP07`, or the first number that isn't a year) and marked *Matched from the file name*. Type it if it's missing. Duplicates, replacements and gaps are flagged.
+3. Choose **Upload N files**. Files stay on your computer until then; they go **three at a time**. Keep the page open until they're sent. If your connection drops, the upload carries on where it stopped.
+4. Each episode moves from **Uploading** to **Processing** to **Ready**, or to **Failed** with the reason. The cards at the top count each stage.
 
 </Steps>
 
@@ -41,12 +42,14 @@ Open a series and choose **Upload episodes**, or use **Upload episodes** in the 
 The platform sets these (defaults shown):
 
 - **Files up to 2 GB** each.
-- **10 episodes** uploading or processing at once; more wait until one finishes.
+- **10 episodes** uploading or processing at once. If you start more, the extra files stay **Waiting** and the page doesn't say why: start them again once some have finished.
 - **At least 45 seconds** per episode. Creators can't submit shorter episodes: upload a longer cut.
 
 ### Replacing an episode's video
 
-You can replace the video of an episode that isn't in review, approved or released by uploading a new file with the same number. An episode in review, approved or already out can't be changed here: upload it as a new episode, or ask the team to replace it.
+You can replace the video of an episode that isn't in review, approved or released by uploading a new file with the same number. The list then says *Replaces E3's video once the new one is ready*. The series page also has a button on the episode: **Re-upload & retry** when it failed, **Re-upload & resubmit** when it was sent back, and **Replace video** when it's too short.
+
+An episode in review, approved or already out can't be changed here: upload it as a new episode, or ask the team to replace it (in **Messages**). A file you drop for such an episode stays **Waiting** and doesn't start, and the page doesn't say why. This includes the episodes of a series that was sent back for changes: they're still in review.
 
 ## Add a YouTube video
 
@@ -56,15 +59,19 @@ If the platform allows it, **Add YouTube video** makes an episode that plays in 
 
 On an episode, choose **Subtitles**: pick the **language** and an **SRT or WebVTT file** (UTF-8, times in order and within the episode). A new file replaces the old one for that language.
 
+## Names
+
+**Rename** gives an episode a name. Leave the name empty to show its number. You can rename a draft, or an episode that was sent back or rejected. An episode in review, approved or already out keeps its name.
+
 ## Is it ready to send?
 
-On the series page, each episode shows **Ready to submit?**:
+The **Episodes** table on this page has a **Ready to submit?** column. The series page shows the same reason under an episode that isn't ready.
 
 | Shows | Means |
 |---|---|
 | **Yes** | It can be sent for review. |
 | **Not yet: still uploading or processing** | Wait a few minutes. |
 | **No: the upload failed** | Upload it again (the reason is shown). |
-| **No: shorter than 45 seconds** | Upload a longer cut. |
+| **No: shorter than 45 seconds** | Upload a longer cut (**Replace video**), or delete the episode. |
 
 Next: [Send for review](submit-for-review.mdx).
