@@ -10,6 +10,7 @@
     "start": "docusaurus start",
     "prebuild": "node scripts/screens-manifest.mjs",
     "build": "docusaurus build",
+    "build:offline": "node scripts/build-offline.mjs",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "deploy": "docusaurus deploy",

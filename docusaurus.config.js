@@ -8,7 +8,9 @@ import {themes as prismThemes} from 'prism-react-renderer';
  *   DOCS_URL=https://wrteam-in.github.io DOCS_BASE_URL=/edrama-doc/ npm run build
  */
 const siteUrl = process.env.DOCS_URL || 'https://docs.edrama.example';
-const baseUrl = process.env.DOCS_BASE_URL || '/';
+// Set by scripts/build-offline.mjs: one index.html that opens from disk, without a server.
+const offline = process.env.DOCS_OFFLINE === 'true';
+const baseUrl = offline ? '/' : process.env.DOCS_BASE_URL || '/';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -19,6 +21,8 @@ const config = {
   url: siteUrl,
   baseUrl,
   trailingSlash: true,
+  ...(offline && {future: {experimental_router: 'hash'}}),
+  customFields: {offline},
   organizationName: 'WRTeam-in',
   projectName: 'eDrama-Doc',
   deploymentBranch: 'gh-pages',
@@ -62,7 +66,10 @@ const config = {
     ],
   ],
 
-  themes: [
+  plugins: offline ? ['./offline/plugin.js'] : [],
+
+  // The search plugin needs a server; offline/ has its own search box.
+  themes: offline ? [] : [
     [
       require.resolve('@easyops-cn/docusaurus-search-local'),
       /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
@@ -106,7 +113,7 @@ const config = {
       },
       announcementBar: {
         id: 'edrama-v1',
-        content: `<span class="ed-ann-long">eDrama documentation</span><span class="ed-ann-sep">·</span><span class="ed-ann-mid">New here? Start with the</span><span class="ed-ann-short">New here?</span><a href="${baseUrl}docs/getting-started/launch-checklist/">launch checklist</a>`,
+        content: `<span class="ed-ann-long">eDrama documentation</span><span class="ed-ann-sep">·</span><span class="ed-ann-mid">New here? Start with the</span><span class="ed-ann-short">New here?</span><a href="${offline ? '#/' : baseUrl}docs/getting-started/launch-checklist/">launch checklist</a>`,
         // The bar is brand black in both themes; these replace Docusaurus's inline white and black.
         backgroundColor: '#070708',
         textColor: '#b4b1a8',

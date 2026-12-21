@@ -45,7 +45,7 @@ Inside the app, the name from <Path>Settings › Branding › App name</Path> wi
    applicationId = "com.yourcompany.drama"
    ```
 
-2. Move `MainActivity.kt` to match: in the download it lives in `android/app/src/main/kotlin/com/example/edrama/`. Create the folders `com/yourcompany/drama/`, move the file there, delete the old folders, and change its first line to `package com.yourcompany.drama`.
+2. Move `MainActivity.kt` and `LinkActivity.kt` to match: in the download they live in `android/app/src/main/kotlin/in/wrteam/edrama/`. Create the folders `com/yourcompany/drama/`, move both files there, delete the old folders, and change the first line of each to `package com.yourcompany.drama`.
 
 </Steps>
 
@@ -56,8 +56,8 @@ Inside the app, the name from <Path>Settings › Branding › App name</Path> wi
 
 1. Open `ios/Runner.xcworkspace` in Xcode.
 2. Select **Runner** › **Signing & Capabilities** and change **Bundle Identifier** (this sets `PRODUCT_BUNDLE_IDENTIFIER`) for every build configuration.
-3. Choose your Apple **Team** for signing. The download has none, so iOS builds fail until you pick one.
-4. The **RunnerTests** target uses `com.example.edrama.RunnerTests`: change it to match, such as `com.yourcompany.drama.RunnerTests`.
+3. Choose your Apple **Team** for signing. The download has none, so builds for an iPhone fail until you pick one (the Simulator needs none).
+4. The **RunnerTests** target uses `in.wrteam.edrama.RunnerTests`: change it to match, such as `com.yourcompany.drama.RunnerTests`.
 
 With automatic signing, Xcode registers the capabilities the app already uses for your new App ID: Push Notifications, Sign in with Apple, Associated Domains and App Attest.
 

@@ -22,6 +22,14 @@ npm run serve          # http://localhost:3000, with search
 
 `npm run build` fails on any broken link or anchor, so a green build means every link works.
 
+## Offline copy for the CodeCanyon download
+
+```bash
+npm run build:offline
+```
+
+Writes `dist/eDrama-Documentation.zip`: the same site as one `index.html` that opens with a double-click, without a server or internet. It has its own search box (`offline/`), because the website's search needs a server. Rebuild it after changing any page.
+
 ## Deploy
 
 - **Any static host** (Netlify, Vercel, Cloudflare Pages, S3, nginx): run `npm run build` and upload the `build/` folder.

@@ -66,7 +66,7 @@ The app asks for **no** camera, location, contacts or storage permission on Andr
 | `NSCameraUsageDescription` | "Take a photo for your eDrama profile." | **Yes**: name your app |
 | `NSUserTrackingUsageDescription` | "This lets eDrama show ads that fit you better…" | **Yes**: name your app. Shown in Apple's tracking prompt ([Ads setup](ads-setup.mdx#privacy-and-consent)) |
 | `GADApplicationIdentifier` | Google's test AdMob app ID | **Yes**: your AdMob iOS app ID |
-| `CFBundleURLTypes` › `CFBundleURLSchemes` | Two `YOUR_…` placeholders | **Yes**: from your Firebase files ([Firebase](firebase.mdx#fill-in-the-ios-url-schemes)) |
+| `CFBundleURLTypes` › `CFBundleURLSchemes` | Our demo Firebase project's two entries | **Yes**: from your Firebase files ([Firebase](firebase.mdx#fill-in-the-ios-url-schemes)) |
 | `SKAdNetworkItems` | Google's ad network IDs | No: AdMob needs them to attribute ads |
 | `UIBackgroundModes` | `remote-notification` | No: pushes in the background |
 | `ITSAppUsesNonExemptEncryption` | `false` | No: the app only uses standard encryption (HTTPS), so App Store Connect doesn't ask the export-compliance question on every build |

@@ -23,7 +23,7 @@ Firebase apps are tied to your package name and bundle ID. Change those first ([
 
 ## 2. Connect the app with FlutterFire
 
-The download has **no Firebase files**: they belong to a Firebase project, so you make your own. Until you do, the Android build stops (no `google-services.json`), Xcode can't find `GoogleService-Info.plist`, and the placeholder `firebase_options.dart` stops the app at start with *Firebase is not configured yet*. The project's Firebase keys are generated, not typed by hand.
+The download is connected to our **demo Firebase project**, so it runs before you set anything up. Before you publish, replace it with your own project: the files are generated, not typed by hand.
 
 ```bash title="Terminal, in the app folder"
 npm install -g firebase-tools
@@ -32,26 +32,26 @@ dart pub global activate flutterfire_cli
 flutterfire configure --project=your-project-id --out=lib/app/config/firebase_options.dart
 ```
 
-Choose **android** and **ios**. The command registers both apps in your Firebase project and writes three files:
+Choose **android** and **ios**. The command registers both apps in your Firebase project and replaces three files:
 
 | File | Platform |
 |---|---|
-| `lib/app/config/firebase_options.dart` (replaces the placeholder) | Both |
+| `lib/app/config/firebase_options.dart` | Both |
 | `android/app/google-services.json` | Android |
 | `ios/Runner/GoogleService-Info.plist` | iOS |
 
 :::warning[Keep the `--out` path]
-eDrama reads its options from `lib/app/config/`, not from FlutterFire's default `lib/firebase_options.dart`. Without `--out`, the app keeps the placeholder and won't start.
+eDrama reads its options from `lib/app/config/`, not from FlutterFire's default `lib/firebase_options.dart`. Without `--out`, the app keeps using our demo project.
 :::
 
 ### Fill in the iOS URL schemes
 
-Google and phone sign-in on iPhone return to the app through two URL schemes. In `ios/Runner/Info.plist` › `CFBundleURLSchemes`, replace the two placeholders:
+Google and phone sign-in on iPhone return to the app through two URL schemes. In `ios/Runner/Info.plist` › `CFBundleURLSchemes`, replace our demo project's two entries:
 
-| Placeholder | Replace with | Used by |
+| Entry that starts with | Replace with | Used by |
 |---|---|---|
-| `com.googleusercontent.apps.YOUR_REVERSED_CLIENT_ID` | The `REVERSED_CLIENT_ID` value from `GoogleService-Info.plist` | Google sign-in |
-| `app-1-YOUR_SENDER_ID-ios-YOUR_APP_HASH` | The **Encoded App ID** shown for your iOS app in Firebase › Project settings | Phone sign-in |
+| `com.googleusercontent.apps.` | The `REVERSED_CLIENT_ID` value from `GoogleService-Info.plist` | Google sign-in |
+| `app-1-` | The **Encoded App ID** shown for your iOS app in Firebase › Project settings | Phone sign-in |
 
 ```xml title="ios/Runner/Info.plist"
 <key>CFBundleURLSchemes</key>

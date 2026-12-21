@@ -2,12 +2,14 @@ import React, {useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
 import Details from '@theme-original/Details';
 import {useLocation} from '@docusaurus/router';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './styles.module.css';
 
 /**
  * Every <details> in a page. One with an `id` can be linked to directly:
  * opening page/#<id> expands it and scrolls to it, and a Share button copies
- * that link.
+ * that link. The offline copy has no Share button (a link to a file on this computer
+ * is no use to anyone else), and its page address already uses the browser's hash.
  */
 
 function hashId(hash) {
@@ -72,16 +74,21 @@ function ShareButton({id}) {
 
 export default function DetailsWrapper(props) {
   const {id, summary} = props;
+  const {offline} = useDocusaurusContext().siteConfig.customFields;
   const {hash} = useLocation();
   const [current, setCurrent] = useState(hash || '');
   const [openToken, setOpenToken] = useState(0);
 
   useEffect(() => {
+    if (offline) {
+      setCurrent(hash || '');
+      return undefined;
+    }
     setCurrent(window.location.hash || hash || '');
     const onHash = () => setCurrent(window.location.hash || '');
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, [hash]);
+  }, [hash, offline]);
 
   const isTarget = Boolean(id) && hashId(current) === id;
 
@@ -97,12 +104,13 @@ export default function DetailsWrapper(props) {
     };
   }, [isTarget, id]);
 
+  const share = Boolean(id) && !offline;
   const withShare = React.isValidElement(summary)
-    ? React.cloneElement(summary, undefined, ...React.Children.toArray(summary.props.children), id ? <ShareButton key="share" id={id} /> : null)
+    ? React.cloneElement(summary, undefined, ...React.Children.toArray(summary.props.children), share ? <ShareButton key="share" id={id} /> : null)
     : (
       <summary>
         <span>{summary ?? 'Details'}</span>
-        {id ? <ShareButton id={id} /> : null}
+        {share ? <ShareButton id={id} /> : null}
       </summary>
     );
 

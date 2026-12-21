@@ -1,0 +1,17 @@
+.root { position: relative; }
+.menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 300;
+  width: min(460px, calc(100vw - 32px)); max-height: min(70vh, 560px); overflow: auto; padding: 0.4rem;
+  background: var(--ed-surface-raised); border: 1px solid var(--ed-border); border-radius: var(--ed-radius);
+  box-shadow: var(--ed-shadow-lift);
+}
+.item {
+  display: block; width: 100%; padding: 0.55rem 0.7rem; border: 0; border-radius: var(--ed-radius-sm);
+  background: none; color: var(--ed-content); font: inherit; text-align: left; cursor: pointer;
+}
+.active { background: var(--ed-accent-tonal); }
+.title { font-weight: 600; font-size: 0.92rem; }
+.page { margin-left: 0.5rem; font-size: 0.78rem; color: var(--ed-muted); }
+.text { display: block; margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.45; color: var(--ed-content-2); overflow-wrap: anywhere; }
+.item mark { background: none; color: var(--ed-accent-ink); font-weight: 600; }
+.empty { margin: 0; padding: 0.8rem; font-size: 0.88rem; color: var(--ed-muted); }
