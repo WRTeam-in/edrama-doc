@@ -23,6 +23,14 @@ The build reads both from `pubspec.yaml`: don't edit them in Gradle or Xcode.
 
 ## Before you build
 
+Start with the app's own check. It lists every value that is still the download's placeholder, with the file it goes in:
+
+```bash title="Terminal, in the app folder"
+dart tool/check_setup.dart
+```
+
+When it prints *Setup is complete*, go through the rest:
+
 - [ ] The app points at your server ([Connect to your server](connect-to-server.mdx)).
 - [ ] Name, package name, logo, icons and colours are yours.
 - [ ] Firebase is connected and the sign-in methods are on ([Firebase](firebase.mdx)).
@@ -57,7 +65,7 @@ Open `ios/Runner.xcworkspace` in Xcode, select **Runner › Signing & Capabiliti
 
 ## Build
 
-The project includes `tool/build_release.sh`, which runs `flutter build <target> --release --obfuscate --split-debug-info=build/debug-info`: obfuscated Dart code, with the debug symbols kept separately in `build/debug-info` for crash reports. Clean once before a store build:
+The project includes `tool/build_release.sh`, which checks that no placeholder is left, then runs `flutter build <target> --release --obfuscate --split-debug-info=build/debug-info`: obfuscated Dart code, with the debug symbols kept separately in `build/debug-info` for crash reports. Clean once before a store build:
 
 ```bash title="Terminal, in the app folder"
 flutter clean && flutter pub get
@@ -123,7 +131,7 @@ Check sign-in, an episode playing, a purchase with a test account, a push, and a
 | `Keystore file not found` / `keystore password was incorrect` | Check `storeFile` and the passwords in `android/key.properties` ([Signing](signing.mdx)). |
 | Play Console: *You uploaded an APK or Android App Bundle that was signed in debug mode* | `android/key.properties` is missing, so the debug key was used. |
 | Play Console: *Version code 1 has already been used* | Raise the number after `+` in `pubspec.yaml`. |
-| `WARNING: this release build uses Google's TEST AdMob app ID` | Set `admob.appId` ([Ads setup](ads-setup.mdx)). |
+| `Not ready to release: … still to fill in` (in Xcode: `Not ready to release. Fill in …`) | The lines under it name each value that is still the download's placeholder, and its file. Fill them in and build again. |
 | `No profiles for '…' were found` / *Signing requires a development team* | Pick your Team in Xcode › Signing & Capabilities. |
 | `pod install` errors | `cd ios && pod repo update && pod install`. On Apple silicon, update CocoaPods first. |
 | `File google-services.json is missing` | Run `flutterfire configure` ([Firebase](firebase.mdx)). |

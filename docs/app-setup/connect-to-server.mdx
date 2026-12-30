@@ -25,7 +25,7 @@ The app reaches your server through two addresses, both in one file: `lib/app/co
    static const String shareBaseUrl = 'https://admin.your-domain.com';
    ```
 
-3. Run the app again. The Home screen now shows your own catalogue (or the demo data, if you imported it).
+3. Run the app again. The Home screen now shows your own catalogue (or the demo data, if you imported it). If it still opens on **Finish your setup**, the page lists what is left.
 
 </Steps>
 
@@ -54,16 +54,16 @@ If you change `shareBaseUrl`, the same domain must also be set as the Android `s
 
 ## Everything in `app_config.dart`
 
-The same file holds the rest of the app's own settings. The download's values are on the left; change them as you rebrand.
+The same file holds the rest of the app's own settings. The second column shows the download's values; change them as you rebrand.
 
 | Setting | In the download | What it does |
 |---|---|---|
-| `apiBaseUrl` | `https://edrama.wrteam.me/api/v1/` (our demo) | Your Admin Panel's API (above). |
-| `shareBaseUrl` | `https://edrama.wrteam.me` (our demo) | Where shared links point (above). |
+| `apiBaseUrl` | `https://your-domain.com/api/v1/` (a placeholder) | Your Admin Panel's API (above). |
+| `shareBaseUrl` | `https://your-domain.com` (a placeholder) | Where shared links point (above). |
 | `appName` | `'eDrama'` | The name on the splash and Home header until the Admin Panel's **App name** arrives ([Name & package name](name-and-package.mdx)). |
-| `appId` | `'in.wrteam.edrama'` | Your application ID / bundle ID. YouTube's player needs it ([Name & package name](name-and-package.mdx)). |
-| `companyName` | `'WRTeam'` | Your company's name, read out for the logo at the foot of the splash. |
-| `showCompanyLogo` | `true` | Shows "Made by" your company on the splash. Replace `assets/branding/company_logo.svg`, or set `false` ([Logo & icons](logo-and-icons.mdx)). |
+| `appId` | `'com.example.edrama'` (a placeholder) | Your application ID / bundle ID. YouTube's player needs it ([Name & package name](name-and-package.mdx)). |
+| `companyName` | `'Your Company'` | Your company's name, read out for the logo at the foot of the splash. |
+| `showCompanyLogo` | `false` | Shows your company's logo at the foot of the splash. Set `true` once the logo files are yours ([Logo & icons](logo-and-icons.mdx)). |
 | `defaultThemeMode` | `ThemeMode.dark` | The theme a new install starts in. Viewers can change it. |
 | `defaultAccent` | `AppAccent.greenlight` | The accent until the Admin Panel sends one ([Colours & fonts](colors-and-fonts.mdx)). |
 | `followDeviceLanguage` | `true` | Start in the phone's language when you offer it ([Languages](languages.mdx)). |

@@ -224,6 +224,11 @@
     "w": 720,
     "h": 1600
   },
+  "app-setup": {
+    "src": "app-setup.webp",
+    "w": 720,
+    "h": 1600
+  },
   "app-sign-in": {
     "src": "app-sign-in.webp",
     "w": 720,

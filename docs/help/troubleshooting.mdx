@@ -83,11 +83,13 @@ The whole journey, step by step, is in [Creator review workflow](../getting-star
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
+| The app opens on **Finish your setup** | The package name, Firebase project or server is still the download's placeholder. | Fill in what the page lists, then run the app again ([Run the app](../app-setup/run-the-app.mdx)). |
 | *No internet connection* on every screen | Wrong `apiBaseUrl`, or `http://`. | `https://…/api/v1/` with the trailing slash. |
 | Signed out right after signing in | Server clock drift, or a different Firebase project. | Sync the server clock; use one Firebase project for app and server. |
 | Google sign-in fails on Android | Missing SHA-1/SHA-256 in Firebase. | Add debug and release fingerprints, re-download `google-services.json`. |
 | *Update required* for everyone | Minimum version set too high. | Lower it in Settings › App & support › App versions. |
 | Maintenance screen won't go away | Maintenance mode is on. | Turn it off in Settings › App & support. |
+| Release build stops with *Not ready to release* | A value is still the download's placeholder. | The message names each one and its file ([Release build](../app-setup/release-build.mdx#before-you-build)). |
 | Release build won't sign | No `android/key.properties`. | Create the keystore and the file ([Release build](../app-setup/release-build.mdx)). |
 
 <HelpBanner title="Still stuck?" text="Send us the symptom, a screenshot, the last lines of storage/logs/laravel.log and your purchase code." />

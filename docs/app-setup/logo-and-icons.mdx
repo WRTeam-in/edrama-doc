@@ -16,7 +16,7 @@ All of the app's brand images live in `assets/branding/`. To rebrand, **replace 
     {x: 20.9, y: 42.8, title: 'Brand mark', text: 'edrama_mark.png: the mark alone. It draws itself as the app starts.'},
     {x: 64.4, y: 42.8, title: 'Logo', text: 'edrama_logo_dark.png (on dark) or edrama_logo_light.png (on light).'},
     {x: 50, y: 50, title: 'Tagline', text: '“Stories that hook you. Prices that don’t.” Change it in assets/l10n/template.json (splash.tagline).'},
-    {x: 50, y: 93.4, title: 'Made by', text: 'company_logo.svg and company_logo_light.svg. Hide it with showCompanyLogo = false.'},
+    {x: 50, y: 93.4, title: 'Company logo', text: 'company_logo.svg and company_logo_light.svg. It shows once you set showCompanyLogo = true.'},
   ]}
 />
 
@@ -30,12 +30,13 @@ All of the app's brand images live in `assets/branding/`. To rebrand, **replace 
 | `coin.svg` | The coin, in full colour. | Shown wherever coins appear. |
 | `coin_mono.svg` | The coin in one colour (drawn black, tinted in the app). | For toasts and buttons. |
 | `vip.svg` / `vip_mono.svg` | The VIP crown, in colour and in one colour. | |
-| `company_logo.svg` / `company_logo_light.svg` | "Made by your company" at the foot of the splash, for dark and light. | SVG recommended. Never recoloured. |
+| `company_logo.svg` / `company_logo_light.svg` | Your company's logo at the foot of the splash, for dark and light. Off until you turn it on (below). | SVG recommended. Never recoloured. |
 
-To hide the company logo, set this in `lib/app/config/app_config.dart`:
+The company logo is off in the download. Once both files are yours, turn it on and give your company's name in `lib/app/config/app_config.dart`:
 
 ```dart
-static const bool showCompanyLogo = false;
+static const String companyName = 'Your Company';
+static const bool showCompanyLogo = true;
 ```
 
 ## App icon

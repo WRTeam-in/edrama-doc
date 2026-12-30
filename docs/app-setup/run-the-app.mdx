@@ -4,9 +4,9 @@ sidebar_label: "Run the app"
 description: "Open the eDrama Flutter project, install its packages and run it on an emulator or phone."
 ---
 
-The download runs as it is, on our demo server and demo Firebase project ([what's in the download](overview.mdx#whats-in-the-download)). Run it once before changing anything: if it opens and shows the demo catalogue, your computer is set up correctly.
+Run the app once before you change anything. It opens on a page called **Finish your setup**: when you see it, your computer is set up correctly. The page lists what the app still needs and the file each value goes in ([what's in the download](overview.mdx#whats-in-the-download)).
 
-Then make it yours, and run it again after each step:
+Then fill in these three, in this order, and run it again:
 
 1. your own [package name](name-and-package.mdx),
 2. your own [Firebase project](firebase.mdx),
@@ -44,7 +44,21 @@ Then make it yours, and run it again after each step:
 
 </Steps>
 
-The app opens on the splash screen, then onboarding, then Home with the catalogue of the server in `app_config.dart`: our demo at first, then yours. For iOS, run `pod install` in the `ios` folder once before the first iOS build.
+The first time, the app opens on **Finish your setup**. Once the three values above are yours, it opens on the splash screen, then onboarding, then Home with your server's catalogue. For iOS, run `pod install` in the `ios` folder once before the first iOS build.
+
+<Screen
+  id="app-setup"
+  type="phone"
+  wire="app-list"
+  title="Finish your setup"
+  caption="The first run, straight from the download: each value that is still a placeholder, the file it goes in and what to put there."
+  markers={[
+    {x: 57, y: 13.7, title: 'Finish your setup', text: 'Shows in place of the app until your package name, Firebase project and server are filled in.'},
+    {x: 78, y: 28.2, title: 'Where it goes', text: 'The file in the app folder, then the setting in that file.'},
+    {x: 78, y: 53.8, title: 'What goes there', text: 'What to write, or the command that writes it for you.'},
+    {x: 75, y: 91.7, title: 'Before you publish', text: 'A release build needs a few more values: dart tool/check_setup.dart lists them all.'},
+  ]}
+/>
 
 ## Health checks
 
@@ -60,11 +74,13 @@ flutter test
 
 | Problem | Fix |
 |---|---|
+| The app opens on **Finish your setup** | A value on the page is still the download's placeholder. Fill it in, then stop the app and run it again: a hot reload isn't enough. |
 | Errors mentioning a Dart or Flutter version | Use Flutter **3.47.7**. |
 | `Undefined name` errors in `.g.dart` files | Run `dart run build_runner build`. |
 | iOS build fails at `pod install` | In `ios/`, run `pod repo update` then `pod install`. |
 | Android build complains about Java | Point Android Studio at JDK 17 or newer (**Settings › Build Tools › Gradle › Gradle JDK**). |
 | The app shows "No internet connection" | The emulator has no network, or the server address is wrong ([Connect to your server](connect-to-server.mdx)). |
 | Android build stops: `File google-services.json is missing` | Run `flutterfire configure` ([Firebase](firebase.mdx)). |
-| Google or phone sign-in fails on Android | The demo Firebase project doesn't know your computer's signing key. Connect [your own project](firebase.mdx) and add your SHA-1 and SHA-256. |
+| Android build stops: `No matching client found for package name '…'` | The package name changed after Firebase was connected. Run `flutterfire configure` again ([Firebase](firebase.mdx)). |
+| Google or phone sign-in fails on Android | Your Firebase project doesn't know your computer's signing key yet. Add its SHA-1 and SHA-256 ([Firebase](firebase.mdx#3-turn-on-the-sign-in-methods)). |
 | Nothing loads, or *Server error* | `apiBaseUrl` has a mistake in the address, isn't `https://`, or doesn't end in `/api/v1/`. If you turned on `EDRAMA_APP_CHECK=enforce`, test with `monitor` first. |

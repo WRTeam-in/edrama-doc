@@ -12,7 +12,7 @@ eDrama shows **rewarded ads** only: ads a viewer chooses to watch to unlock one 
 | **In the Admin Panel** | The **ad unit IDs**, daily limits and coin amounts, per region: <Path>Money › Monetization › Ads</Path>. See [Ads & rewards](../admin/money/ads-and-rewards.mdx). |
 
 :::warning[Replace the test IDs]
-The app ships with **Google's sample test app IDs**: `ca-app-pub-3940256099942544~3347511713` (Android) and `ca-app-pub-3940256099942544~1458002511` (iOS). Every build shows test ads and earns nothing. An Android release build without `admob.appId` prints a `WARNING` about the test ID; **iOS doesn't warn**, so check `Info.plist` yourself before you publish.
+The app ships with **Google's sample test app IDs**: `ca-app-pub-3940256099942544~3347511713` (Android) and `ca-app-pub-3940256099942544~1458002511` (iOS). They are right for trying the app: it shows test ads, which earn nothing. A release build stops until your own IDs replace them, on Android and on iOS.
 :::
 
 | What | Where | Format |
