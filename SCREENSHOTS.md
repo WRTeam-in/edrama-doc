@@ -9,13 +9,8 @@
 - **Viewer app**: the eDrama app built from its source and run on an Android emulator (1080 × 2400) as a guest against the WRTeam demo server, with a clean status bar. Markers were placed from the app's accessibility tree. For the player, the copy was built with `AppConfig.protectScreen = false`, because the shipped app blocks screenshots of the player.
 - **Creator review workflow** (December 2026): `creator-submit-review`, `admin-review-approve` and `creator-series-sent-back` were captured while running the whole workflow end to end in the isolated copy, as a test creator, *Priya Nair*, with the series *After the Last Train* and *Rooftop Season*, and as the Owner on the Admin side. `creator-sign-in`, `creator-release-times` (Priya's *After the Last Train*) and `creator-home` (Amara Okafor) were captured again at the same time, because the portal had changed: the sign-in page's Admin Panel link, the Release times page's state cards, and Followers and Messages in the menu.
 - **Updates page and three-step installer** (30 December 2026): `admin-updates` and `installer-requirements` were captured again. In the 14 other Admin Panel pictures whose menu shows it, only the menu item's row was replaced with the current one, **Updates**; nothing else in them changed.
+- **VIP page** (30 December 2026): `app-vip` is the iPhone app's own screen, from the listing's screenshots. It replaced the last wireframe.
 - Full-page captures (taller than 16:10) scroll inside their frame on the page.
-
-## Still a wireframe
-
-| id | Page | Why |
-|---|---|---|
-| `app-vip` | VIP (`docs/viewer-app/vip.mdx`) | The VIP page loads its plans from Google Play Billing, which an emulator without a Play account and a Play-installed build cannot reach. Capture it on a real phone with the app installed from a Play testing track. |
 
 ## Every screen
 
@@ -69,7 +64,7 @@
 | `app-sign-in` | phone | Android app | 720 × 1600 | 7 | Accounts and sign-in (`docs/viewer-app/accounts.mdx`) |
 | `app-splash` | phone | Android app | 720 × 1600 | 4 | Logo, icons and splash (`docs/app-setup/logo-and-icons.mdx`) |
 | `app-unlock-sheet` | phone | Android app | 720 × 1600 | 9 | Unlocking episodes (`docs/viewer-app/unlocking-episodes.mdx`) |
-| `app-vip` | phone | **Wireframe** | — | 4 | VIP (`docs/viewer-app/vip.mdx`) |
+| `app-vip` | phone | iPhone app | 720 × 1564 | 4 | VIP (`docs/viewer-app/vip.mdx`) |
 | `app-wallet` | phone | Android app | 720 × 1600 | 9 | Coins, the store and the wallet (`docs/viewer-app/coins-and-wallet.mdx`) |
 | `creator-community` | browser | Creator Portal | 1600 × 1000 | 8 | Comments and reviews (`docs/creator/comments-and-reviews.mdx`) |
 | `creator-dashboard` | browser | Creator Portal | 1600 × 1590 | 8 | Home (`docs/creator/home.mdx`) |

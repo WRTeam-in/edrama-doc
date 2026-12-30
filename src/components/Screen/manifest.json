@@ -244,6 +244,11 @@
     "w": 720,
     "h": 1600
   },
+  "app-vip": {
+    "src": "app-vip.webp",
+    "w": 720,
+    "h": 1565
+  },
   "app-wallet": {
     "src": "app-wallet.webp",
     "w": 720,

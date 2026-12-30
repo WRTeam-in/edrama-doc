@@ -21,21 +21,21 @@ const PATHS = [
 const SERVICES = ['Firebase', 'Google Play', 'App Store', 'AdMob', 'Cloudflare', 'Amazon S3', 'Gemini', 'YouTube'];
 
 /**
- * The hero's poster reels: key art for series from eDrama's demo catalogue
- * (static/img/hero, made with Gemini). Each column repeats its list twice so
- * the scroll loops without a jump.
+ * The hero's poster reels: series from eDrama's demo catalogue as typographic posters,
+ * drawn with CSS (their title on two colours). Each column repeats its list twice so the
+ * scroll loops without a jump.
  */
 const POSTERS = [
-  {slug: 'heiress-returns', title: 'The Heiress Returns', ep: 12, badge: 'free'},
-  {slug: 'vows-of-the-don', title: 'Vows of the Don', ep: 7, coins: 60},
-  {slug: 'moonbound', title: 'Moonbound', ep: 3, badge: 'new'},
-  {slug: 'ceo-contract-wife', title: "The CEO's Contract Wife", ep: 18, coins: 45},
-  {slug: 'bodyguard-clause', title: 'The Bodyguard Clause', ep: 9, badge: 'free'},
-  {slug: 'glass-crown', title: 'Glass Crown', ep: 21, coins: 75},
-  {slug: 'sindoor-ka-badla', title: 'Sindoor Ka Badla', ep: 5, badge: 'free'},
-  {slug: 'divorce-day', title: 'Divorce Day', ep: 14, coins: 30},
-  {slug: 'seoul-after-midnight', title: 'Seoul After Midnight', ep: 2, badge: 'new'},
-  {slug: 'wrong-billionaire', title: 'Married to the Wrong Billionaire', ep: 11, coins: 60},
+  {colors: ['#7a1f3d', '#1b0710'], title: 'The Heiress Returns', ep: 12, badge: 'free'},
+  {colors: ['#3a3f4b', '#0b0c10'], title: 'Vows of the Don', ep: 7, coins: 60},
+  {colors: ['#2b3f8c', '#070a1d'], title: 'Moonbound', ep: 3, badge: 'new'},
+  {colors: ['#8a5a24', '#1c1006'], title: "The CEO's Contract Wife", ep: 18, coins: 45},
+  {colors: ['#1f5f5b', '#051413'], title: 'The Bodyguard Clause', ep: 9, badge: 'free'},
+  {colors: ['#5b3f8f', '#120a22'], title: 'Glass Crown', ep: 21, coins: 75},
+  {colors: ['#a3281f', '#220605'], title: 'Sindoor Ka Badla', ep: 5, badge: 'free'},
+  {colors: ['#55606e', '#0f1216'], title: 'Divorce Day', ep: 14, coins: 30},
+  {colors: ['#a02e78', '#170618'], title: 'Seoul After Midnight', ep: 2, badge: 'new'},
+  {colors: ['#4d6b1f', '#0d1405'], title: 'Married to the Wrong Billionaire', ep: 11, coins: 60},
 ];
 
 const REELS = [
@@ -108,7 +108,6 @@ function Hero() {
   const ref = useRef(null);
   useCursorBurst(ref);
   const logo = useBaseUrl('/img/brand/logo-dark-lg.png');
-  const posterBase = useBaseUrl('/img/hero/');
   return (
     <header ref={ref} className={styles.hero}>
       <div className={styles.glow} aria-hidden="true" />
@@ -118,9 +117,9 @@ function Hero() {
           <div key={c} className={clsx(styles.reel, styles[`reel${c}`])}>
             {[...list, ...list].map((index, i) => {
               const p = POSTERS[index];
+              const [top, bottom] = p.colors;
               return (
-                <span key={i} className={styles.poster} style={{backgroundImage: `url(${posterBase}${p.slug}.jpg)`}}>
-                  <i className={styles.posterShade} />
+                <span key={i} className={styles.poster} style={{'--top': top, '--bottom': bottom}}>
                   {p.badge === 'free' && <i className={styles.posterFree}>Free</i>}
                   {p.badge === 'new' && <i className={styles.posterNew}>New</i>}
                   {p.coins && <i className={styles.posterCoin}>{p.coins}</i>}

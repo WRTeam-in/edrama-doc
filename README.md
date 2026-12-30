@@ -22,13 +22,18 @@ npm run serve          # http://localhost:3000, with search
 
 `npm run build` fails on any broken link or anchor, so a green build means every link works.
 
-## Offline copy for the CodeCanyon download
+## Plain HTML pages for the CodeCanyon download
 
 ```bash
-npm run build:offline
+npm run build:html
 ```
 
-Writes `dist/eDrama-Documentation.zip`: the same site as one `index.html` that opens with a double-click, without a server or internet. It has its own search box (`offline/`), because the website's search needs a server. Rebuild it after changing any page.
+Writes `dist/Documentation/`: every page as readable HTML with one style sheet, without JavaScript, so it opens with a double-click. Its `source/` folder holds this website's source, for buyers who want to change a page or host their own copy. Both forms are what CodeCanyon asked for (rejection of 30 December 2026, point 8): never ship the built website, whose scripts are minified.
+
+- The pages come from the same `.mdx` files, so there is nothing to write twice. `html/components.mjs` is the plain version of each component below: a new component needs one there too, or the build stops.
+- Words that describe a button of the website ("choose Copy", "move the sliders") don't fit a plain page. Put them in the component, not in the page.
+- `SOURCE` in `html/build.mjs` lists what goes into `source/`; anything else in this repository stays out.
+- Rebuild it after changing any page. It stops on a link, heading or picture that doesn't exist.
 
 ## Deploy
 
@@ -59,9 +64,9 @@ src/components/Checklist/ Checklist, ChecklistGroup, ChecklistItem: ticks saved 
 src/components/EarningsCalculator/  the creator earnings calculator
 src/clientModules/        the reading-progress bar on doc pages
 src/theme/                MDX components available on every page; shareable FAQ blocks
-src/pages/index.js        the animated home page
+src/pages/index.js        the animated home page; its posters are drawn with CSS (POSTERS)
+html/                     writes the plain HTML pages: the build, its components, its style sheet, the source folder's README
 static/img/brand/         eDrama logos and mark (from the app's assets)
-static/img/hero/          home-page poster key art for demo series (made with Gemini; edit POSTERS in src/pages/index.js)
 static/img/screens/       the real screenshots, as WebP (see below)
 static/fonts/             Geist and Instrument Serif (SIL Open Font License)
 scripts/screens-manifest.mjs  lists static/img/screens with each file's size (runs before start and build)

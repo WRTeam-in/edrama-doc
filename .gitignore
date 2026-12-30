@@ -8,7 +8,6 @@
 # Generated files
 .docusaurus
 .cache-loader
-/offline/search-index.json
 
 # Misc
 .DS_Store

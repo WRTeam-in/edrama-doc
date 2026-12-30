@@ -43,7 +43,9 @@
   --ed-radius: 14px;
   --ed-radius-sm: 10px;
   --ed-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ed-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  /* The build drops a typeface it finds in no declaration whose name holds "font", so this one is named here first. */
+  --ed-display-font: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --ed-display: var(--ed-display-font);
 
   --ifm-color-primary: #4a7300;
   --ifm-color-primary-dark: #426800;

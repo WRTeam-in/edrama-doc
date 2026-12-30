@@ -1,0 +1,856 @@
+/*
+ * eDrama documentation: the look of the plain HTML pages.
+ *
+ * One file, no build step. The colours are eDrama's own and follow the reader's light or dark mode.
+ *
+ *   1. Colours and fonts      4. Text                      7. Workflow and steps
+ *   2. Page layout            5. Notes, cards, labels      8. Small screens and print
+ *   3. Menus                  6. Screenshots
+ */
+
+/* ---------- 1. Colours and fonts ---------- */
+
+@font-face {
+  font-family: 'Geist';
+  src: url('../fonts/Geist-Regular.ttf');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('../fonts/Geist-SemiBold.ttf');
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../fonts/InstrumentSerif-Italic.ttf');
+  font-style: italic;
+}
+
+:root {
+  color-scheme: light dark;
+  --background: #f6f6f3;
+  --surface: #ffffff;
+  --muted-surface: #ededea;
+  --border: #dcdcd6;
+  --text: #121214;
+  --text-soft: #4c4d53;
+  --link: #456b00;
+  --accent: #c6eb3b;
+  --on-accent: #0a0a0b;
+  --code-background: #17171a;
+  --code-text: #f3f1ea;
+  --green: #1a7a43;
+  --amber: #935500;
+  --red: #c02430;
+  --blue: #1a62bb;
+  --gold: #7a5c1e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --surface: #151517;
+    --muted-surface: #242428;
+    --border: #34343a;
+    --text: #f3f1ea;
+    --text-soft: #b4b1a8;
+    --link: #c6eb3b;
+    --green: #4bdda2;
+    --amber: #ffb23f;
+    --red: #ff7a86;
+    --blue: #7dbbff;
+    --gold: #f1ddb3;
+  }
+}
+
+/* ---------- 2. Page layout ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 400 1rem/1.65 'Geist', system-ui, sans-serif;
+}
+
+header,
+footer,
+body.home main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+/* The section's pages on the left, the text in the middle, the page's own headings on the right. */
+body.page {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 16rem) minmax(0, 60rem) 1fr;
+  grid-template-areas:
+    'header header header header'
+    '. pages main .'
+    'footer footer footer footer';
+}
+
+body.page > header {
+  grid-area: header;
+  width: 100%;
+}
+
+body.page > main {
+  grid-area: main;
+  padding: 1rem 1.5rem;
+}
+
+body.page > .section-pages {
+  grid-area: pages;
+  padding: 1rem 1.5rem;
+}
+
+body.page > footer {
+  grid-area: footer;
+  width: 100%;
+}
+
+footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -100rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- 3. Menus ---------- */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: 28px;
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li {
+  margin: 0;
+  padding: 0.15rem 0;
+}
+
+header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  font-size: 0.95rem;
+}
+
+nav a {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+nav a[aria-current] {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.section-pages {
+  font-size: 0.93rem;
+}
+
+.section-pages h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+.section-pages p {
+  margin: 1rem 0 0.35rem;
+  font-weight: 600;
+}
+
+.section-pages ul ul {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--border);
+}
+
+.where {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+/* On a wide window the section's pages are already in view beside the text. */
+.to-section-pages {
+  display: none;
+}
+
+.on-this-page {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.93rem;
+}
+
+.on-this-page p {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+}
+
+.on-this-page ul {
+  columns: 2 18rem;
+  column-gap: 2rem;
+}
+
+.on-this-page li {
+  break-inside: avoid;
+}
+
+.on-this-page .level-3 {
+  padding-left: 1rem;
+  font-size: 0.9em;
+}
+
+.next {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.next ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+.next .following {
+  margin-left: auto;
+}
+
+.next a {
+  color: var(--link);
+}
+
+/* ---------- 4. Text ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+}
+
+h1,
+h2 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: 2.9rem;
+}
+
+h2 {
+  margin: 2.6rem 0 0.8rem;
+  font-size: 2rem;
+}
+
+h3 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.2rem;
+}
+
+.lead {
+  max-width: 46rem;
+  font-size: 1.15rem;
+}
+
+a {
+  color: var(--link);
+}
+
+a:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+strong,
+th,
+b {
+  font-weight: 600;
+}
+
+li {
+  margin: 0.3rem 0;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--muted-surface);
+  font: 0.88em/1.5 ui-monospace, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 1rem 0;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  border-radius: 10px;
+  background: var(--code-background);
+  color: var(--code-text);
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  overflow-wrap: normal;
+}
+
+.code {
+  margin: 1rem 0;
+}
+
+.code figcaption {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.code pre {
+  margin-top: 0.3rem;
+}
+
+.table {
+  margin: 1.2rem 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 0.94rem;
+}
+
+caption {
+  padding: 0.4rem 0;
+  font-weight: 600;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--muted-surface);
+}
+
+details {
+  margin: 0.8rem 0;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+summary {
+  cursor: pointer;
+}
+
+figcaption,
+.caption {
+  margin-top: 0.6rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+/* ---------- 5. Notes, cards and labels ---------- */
+
+.note,
+.access,
+.common-guide,
+.step-info,
+.help-banner {
+  margin: 1.3rem 0;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--note, var(--border));
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.note > :last-child,
+.access > :last-child,
+.common-guide > :last-child,
+.step-info > :last-child,
+.help-banner > :last-child {
+  margin-bottom: 0;
+}
+
+.note > :first-child,
+.access > :first-child,
+.common-guide > :first-child,
+.step-info > :first-child,
+.help-banner > :first-child {
+  margin-top: 0;
+}
+
+.note-title {
+  color: var(--note);
+  font-weight: 600;
+}
+
+.note-tip {
+  --note: var(--green);
+}
+
+.note-note,
+.note-info,
+.common-guide {
+  --note: var(--blue);
+}
+
+.note-warning,
+.note-caution {
+  --note: var(--amber);
+}
+
+.note-danger {
+  --note: var(--red);
+}
+
+.help-banner {
+  --note: var(--accent);
+  margin-top: 3rem;
+}
+
+.access ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.cards h2,
+.cards h3 {
+  margin: 0 0 0.3rem;
+}
+
+.cards h2 {
+  font-size: 1.5rem;
+}
+
+.cards h3 {
+  font-size: 1.05rem;
+}
+
+.cards p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.cards .card-live {
+  border-top: 3px solid var(--green);
+}
+
+.cards .card-warn {
+  border-top: 3px solid var(--amber);
+}
+
+.cards .card-danger {
+  border-top: 3px solid var(--red);
+}
+
+/* A menu path, such as "Admin Panel › Settings › Branding". */
+.path {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.9em;
+}
+
+.path b {
+  color: var(--link);
+}
+
+.path-creator b,
+.role-creator {
+  color: var(--gold);
+}
+
+.path-app b {
+  color: var(--blue);
+}
+
+.path-server b {
+  color: var(--text-soft);
+}
+
+.pill,
+.role {
+  display: inline-block;
+  padding: 0 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
+.pill-neutral,
+.role-auto {
+  color: var(--text-soft);
+}
+
+.pill-accent,
+.pill-live,
+.role-team {
+  color: var(--green);
+}
+
+.pill-warn {
+  color: var(--amber);
+}
+
+.pill-danger {
+  color: var(--red);
+}
+
+.pill-info {
+  color: var(--blue);
+}
+
+.pill-coin,
+.pill-vip {
+  color: var(--gold);
+}
+
+.flow ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0;
+  margin: 1.2rem 0 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  max-width: 14rem;
+}
+
+.flow li:not(:last-child)::after {
+  content: '→';
+  margin: 0 0.6rem;
+  color: var(--text-soft);
+}
+
+.flow small {
+  color: var(--text-soft);
+}
+
+/* ---------- 6. Screenshots ---------- */
+
+.screen {
+  margin: 2rem 0;
+}
+
+.screen-address {
+  margin: 0 0 0.4rem;
+  color: var(--text-soft);
+  font: 0.82rem ui-monospace, Menlo, Consolas, monospace;
+}
+
+.screen-view {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* A picture of a whole long page scrolls in its frame. */
+.screen-tall {
+  max-height: 40rem;
+  overflow-y: auto;
+}
+
+.screen-phone .screen-view {
+  max-width: 21rem;
+  border-radius: 26px;
+}
+
+.screen-picture {
+  position: relative;
+}
+
+.screen-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Each number stands on the thing it explains; the build places it with left and top. */
+.marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--on-accent);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.screen-notes {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: marker;
+}
+
+.screen-notes li {
+  position: relative;
+  margin: 0;
+  padding: 0.35rem 0.5rem 0.35rem 2.4rem;
+  border-radius: 8px;
+  counter-increment: marker;
+}
+
+.screen-notes li::before {
+  content: counter(marker);
+  position: absolute;
+  left: 0.3rem;
+  top: 0.4rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+/* The explanation of the number that was chosen in the picture. */
+.screen-notes li:target {
+  background: var(--muted-surface);
+}
+
+/* ---------- 7. Workflow and steps ---------- */
+
+.steps > ol {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps > ol > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.1rem 3rem;
+  counter-increment: step;
+}
+
+.steps > ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  line-height: 2rem;
+  text-align: center;
+}
+
+.tab {
+  margin: 1rem 0;
+  padding: 0.3rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tab-name {
+  margin-bottom: 0;
+  color: var(--link);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.checklist ul {
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+input[type='checkbox'] {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.3rem 0 0;
+  accent-color: var(--accent);
+}
+
+.contains-task-list {
+  padding: 0;
+  list-style: none;
+}
+
+.journey {
+  margin: 1.5rem 0;
+}
+
+.journey ol {
+  padding-left: 1.5rem;
+}
+
+.journey ol > li {
+  margin: 0.6rem 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.journey ol > .step-team {
+  border-left-color: var(--green);
+}
+
+.journey li p {
+  margin: 0.2rem 0;
+}
+
+/* The list of every page. */
+.home dl {
+  margin: 0;
+}
+
+.home dl > div {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 0 1.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.home dd {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+/* ---------- 8. Small screens and print ---------- */
+
+@media (max-width: 60rem) {
+  body.page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'header' 'main' 'pages' 'footer';
+  }
+
+  .to-section-pages {
+    display: inline;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  .home dl > div {
+    grid-template-columns: 1fr;
+  }
+
+  .marker {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media print {
+  header,
+  .section-pages,
+  .on-this-page,
+  .next {
+    display: none;
+  }
+
+  .screen-tall {
+    max-height: none;
+  }
+}
