@@ -54,11 +54,6 @@
     "w": 1600,
     "h": 1000
   },
-  "admin-license-updates": {
-    "src": "admin-license-updates.webp",
-    "w": 1600,
-    "h": 1000
-  },
   "admin-monetization-regions": {
     "src": "admin-monetization-regions.webp",
     "w": 1600,
@@ -151,6 +146,11 @@
   },
   "admin-transactions": {
     "src": "admin-transactions.webp",
+    "w": 1600,
+    "h": 1000
+  },
+  "admin-updates": {
+    "src": "admin-updates.webp",
     "w": 1600,
     "h": 1000
   },

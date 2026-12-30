@@ -20,7 +20,6 @@ Find the symptom, check the likely cause, apply the fix. Most problems show up f
 | `/.env` opens in the browser | The domain points at the project folder. | Point it at `public`, or upload the package's `.htaccess`. Then change the DB password and `APP_KEY`. |
 | *This server isn't set up as a live server* | `APP_ENV`/`APP_DEBUG` are development values. | `APP_ENV=production`, `APP_DEBUG=false`, then `php artisan config:cache`. |
 | Everyone shares one IP (lockouts hit everybody) | A proxy/CDN isn't trusted. | `EDRAMA_TRUSTED_PROXIES=cloudflare` (or `*`), then `config:cache`. |
-| Both panels redirect to `/activate` | The purchase code was refused (invalid or another domain). | Owner enters the code again; contact WRTeam if it's refused. |
 
 ## Background work
 

@@ -32,7 +32,7 @@ Open **Your account** from the sidebar footer to change your name, photo and pas
 | **Community** | Creators, Review queue, Comments & reviews |
 | **Audience** | Users, Balance adjustments, Support tickets, Push |
 | **Money** | Monetization, Transactions |
-| **System** | Settings, Team & roles, Audit log, System, License & updates, and Clear demo data while demo data is imported |
+| **System** | Settings, Team & roles, Audit log, System, Updates, and Clear demo data while demo data is imported |
 
 What each page does is on [Features › Admin Panel menus](/features/admin-panel-menus/). Team members only see the pages their role allows.
 
@@ -103,7 +103,7 @@ The result says how many titles, viewers and creators were removed. Home goes ba
 |---|---|
 | The demo series, with their episodes, translations, statistics, artwork and videos | Your regions, coin packs, VIP plans, ad and reward settings |
 | The demo categories and their pictures | Every setting, language and language pack, role, legal page and email template |
-| The demo creators, with their submissions and review items | The licence, the Owner account and the platform's own creator profile |
+| The demo creators, with their submissions and review items | The Owner account and the platform's own creator profile |
 | The demo viewers, with their wallets, ledgers (coin rows), purchases, unlocks, VIP, reviews, comments, follows, reports and tickets | Anything you created yourself, and the audit log |
 | The demo team accounts | |
 | The demo Dashboard figures, searches and pushes | |

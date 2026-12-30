@@ -36,7 +36,7 @@ The **Admin Panel**, also called the **Studio**, is where your team runs eDrama:
 | **Community** | [Creators](/admin-panel/using/community/creators/), [AI usage](/admin-panel/using/community/ai-usage/), [Review queue](/creator-portal/review-queue/), [Comments & reviews](/admin-panel/using/community/comments-and-reviews/) |
 | **Audience** | [Users](/admin-panel/using/audience/users/), [Balance adjustments](/admin-panel/using/audience/balance-adjustments/), [Support tickets](/admin-panel/using/audience/support-tickets/), [Push](/admin-panel/using/audience/push/) |
 | **Money** | [Monetization](/admin-panel/monetization/#regions), [Transactions](/admin-panel/using/money/transactions/), [Creator revenue](/admin-panel/using/money/creator-revenue/) |
-| **System** | [Settings](/admin-panel/settings/overview/), [Team & roles](/admin-panel/team-and-roles/), [Audit log](/admin-panel/using/system/audit-log/), [System](/admin-panel/using/system/system-health/), [License & updates](/admin-panel/license-and-updates/), [Clear demo data](/admin-panel/first-steps/#demo-data) |
+| **System** | [Settings](/admin-panel/settings/overview/), [Team & roles](/admin-panel/team-and-roles/), [Audit log](/admin-panel/using/system/audit-log/), [System](/admin-panel/using/system/system-health/), [Updates](/admin-panel/updates/), [Clear demo data](/admin-panel/first-steps/#demo-data) |
 
 Small numbers next to a menu item show what's waiting: open review items, comments and reviews held for a decision, and failed uploads.
 

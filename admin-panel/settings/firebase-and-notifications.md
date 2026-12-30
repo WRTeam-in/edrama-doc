@@ -85,4 +85,4 @@ Fill in at least one of the two:
 - **Alert emails**: one or more addresses, separated by commas. Members who can edit Settings also get a bell notification in the Admin Panel. Emails need [SMTP](./email.md).
 - **Slack webhook URL**: an incoming webhook for your team's alerts channel, starting with `https://hooks.slack.com/services/`. To get one: [api.slack.com/apps](https://api.slack.com/apps) › **Create New App** › **Incoming Webhooks** › **Add New Webhook to Workspace** › pick the channel › copy the URL.
 
-**Test connection** on this card sends a test alert. Alerts are throttled to one per job per 15 minutes, and the license check also alerts here if your purchase code is refused.
+**Test connection** on this card sends a test alert. Alerts are throttled to one per job per 15 minutes.

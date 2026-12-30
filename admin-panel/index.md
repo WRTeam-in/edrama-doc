@@ -22,11 +22,10 @@ One Laravel application gives you:
 ## What you'll need
 
 <Cards
-  columns={2}
+  columns={3}
   items={[
     {icon: 'server', title: 'A server', text: 'A VPS (recommended) or shared hosting with PHP 8.5, MySQL 8 and the ability to run ffmpeg.', to: '/admin-panel/vps-server/'},
     {icon: 'globe', title: 'A domain with HTTPS', text: 'Such as admin.your-domain.com, pointed at the server, with an SSL certificate.', to: '/admin-panel/vps-server/'},
-    {icon: 'shield', title: 'Your purchase code', text: 'From your CodeCanyon downloads page. It is registered to your domain.', to: '/admin-panel/license-and-updates/'},
     {icon: 'book', title: 'An empty MySQL database', text: 'A database name, a user that can create and change tables, and its password.', to: '/admin-panel/installation/'},
   ]}
 />

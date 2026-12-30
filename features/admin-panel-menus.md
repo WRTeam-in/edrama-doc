@@ -97,8 +97,8 @@ Append-only: who did what, to which record, and why. It can be exported. See [Au
 ### System
 Background jobs, queues, scheduled tasks and failed jobs, with retry. See [System health](/admin-panel/using/system/system-health/) and [Background jobs](/admin-panel/background-jobs/).
 
-### License & updates
-Your purchase code and installing updates. See [License and updates](/admin-panel/license-and-updates/).
+### Updates
+The installed version, and installing updates. See [Updates](/admin-panel/updates/).
 
 ### Clear demo data
 Shown only to the Owner while demo data is imported. See [First steps](/admin-panel/first-steps/#demo-data).

@@ -8,6 +8,7 @@
 - **Creator Portal**: signed in as the demo creator *Amara Okafor*. A few demo records were added in the copy so the screens aren't empty: three approved episodes waiting for release times, three months of creator revenue with one payout.
 - **Viewer app**: the eDrama app built from its source and run on an Android emulator (1080 × 2400) as a guest against the WRTeam demo server, with a clean status bar. Markers were placed from the app's accessibility tree. For the player, the copy was built with `AppConfig.protectScreen = false`, because the shipped app blocks screenshots of the player.
 - **Creator review workflow** (December 2026): `creator-submit-review`, `admin-review-approve` and `creator-series-sent-back` were captured while running the whole workflow end to end in the isolated copy, as a test creator, *Priya Nair*, with the series *After the Last Train* and *Rooftop Season*, and as the Owner on the Admin side. `creator-sign-in`, `creator-release-times` (Priya's *After the Last Train*) and `creator-home` (Amara Okafor) were captured again at the same time, because the portal had changed: the sign-in page's Admin Panel link, the Release times page's state cards, and Followers and Messages in the menu.
+- **Updates page and three-step installer** (30 December 2026): `admin-updates` and `installer-requirements` were captured again. In the 14 other Admin Panel pictures whose menu shows it, only the menu item's row was replaced with the current one, **Updates**; nothing else in them changed.
 - Full-page captures (taller than 16:10) scroll inside their frame on the page.
 
 ## Still a wireframe
@@ -31,7 +32,6 @@
 | `admin-creators` | browser | Admin Panel | 1600 × 1000 | 8 | Creators (`docs/admin/community/creators.mdx`) |
 | `admin-dashboard` | browser | Admin Panel | 1600 × 1000 | 9 | Dashboard (`docs/admin/dashboard.mdx`) |
 | `admin-home-builder` | browser | Admin Panel | 1600 × 1000 | 8 | Home builder (`docs/admin/content/home-builder.mdx`) |
-| `admin-license-updates` | browser | Admin Panel | 1600 × 1000 | 6 | License and updates (`docs/installation/license-and-updates.mdx`) |
 | `admin-monetization-regions` | browser | Admin Panel | 1600 × 1000 | 8 | Monetization › Regions (`docs/admin/money/regions.mdx`) |
 | `admin-overview` | browser | Admin Panel | 1600 × 1000 | 9 | The Admin Panel (`docs/admin/overview.mdx`) |
 | `admin-push` | browser | Admin Panel | 1600 × 1000 | 9 | Push notifications (`docs/admin/audience/push.mdx`) |
@@ -51,6 +51,7 @@
 | `admin-title-episodes` | browser | Admin Panel | 1600 × 1000 | 10 | Episodes and subtitles (`docs/admin/content/episodes-and-subtitles.mdx`) |
 | `admin-titles` | browser | Admin Panel | 1600 × 1000 | 10 | Titles (`docs/admin/content/titles.mdx`) |
 | `admin-transactions` | browser | Admin Panel | 1600 × 1000 | 8 | Transactions (`docs/admin/money/transactions.mdx`) |
+| `admin-updates` | browser | Admin Panel | 1600 × 1000 | 5 | Updates (`docs/installation/updates.mdx`) |
 | `admin-upload` | browser | Admin Panel | 1600 × 1000 | 10 | Upload & pipeline (`docs/admin/content/upload-pipeline.mdx`) |
 | `admin-users` | browser | Admin Panel | 1600 × 1000 | 8 | Users (`docs/admin/audience/users.mdx`) |
 | `admin-website` | browser | Admin Panel | 1600 × 1000 | 9 | Website (`docs/admin/content/website.mdx`) |

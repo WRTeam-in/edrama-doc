@@ -29,7 +29,7 @@ const sidebars = {
     'installation/video-processing',
     'installation/environment-file',
     'installation/commands',
-    'installation/license-and-updates',
+    'installation/updates',
     'installation/after-installation',
   ],
 
@@ -140,7 +140,7 @@ const sidebars = {
         'admin/system/team-and-roles',
         'admin/system/audit-log',
         'admin/system/system-health',
-        'admin/system/license-and-updates',
+        'admin/system/updates',
         'admin/system/clear-demo-data',
       ],
     },

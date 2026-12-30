@@ -27,13 +27,13 @@ The installer closes itself once installation finishes. Sign in at `/admin` inst
 ### The installer says something is "Missing"
 Your server lacks a PHP extension, runs PHP below 8.5, or a folder isn't writable. Fix the items marked **Missing** (or ask your host), then press **Check again**. See [Server requirements](/admin-panel/requirements/).
 
-<Anchor id="faq-license-domain" />
+<Anchor id="faq-new-domain" />
 
-### The Admin Panel asks for the purchase code again, or says the domain doesn't match
-Your CodeCanyon purchase code (from your CodeCanyon downloads page) is registered to one domain. After a move, the panels ask for the code again at `/activate`. If it's refused as registered elsewhere, write to [support](/support/) with your purchase code, the old domain and the new one: the license server releases it (the panel has no button for this). Step by step: [Move to another domain](/admin-panel/license-and-updates/#move-to-another-domain). The app and the website keep working meanwhile: the license never locks the API.
+### Can I move to a new domain?
+Yes. Move the project folder and the database, change `APP_URL`, then update everything that names the old domain. Step by step: [Move to another domain](/admin-panel/updates/#move-to-another-domain).
 
 ### Can I jump straight to the newest version?
-No. Updates go **one version at a time**: install 1.0.0 → 1.1.0, then 1.1.0 → 1.2.0. Back up first. See [License and updates](/admin-panel/license-and-updates/).
+No. Updates go **one version at a time**: install 1.0.0 → 1.1.0, then 1.1.0 → 1.2.0. Back up first. See [Updates](/admin-panel/updates/).
 
 ### Does it work on shared hosting?
 Yes, if you can choose PHP 8.5 and allow `proc_open`. The single cron job runs the background work (both the schedule and the queues), so you need no long-running process. For video, set up a [ready-made ffmpeg](/admin-panel/settings/storage-and-video/#ffmpeg-on-shared-hosting) or use Cloudflare Stream so your server does no video work. See [Install on shared hosting](/admin-panel/shared-hosting/).

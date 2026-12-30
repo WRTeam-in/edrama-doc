@@ -7,7 +7,7 @@ import {Icon} from '@site/src/components/Docs';
 import styles from './index.module.css';
 
 const PATHS = [
-  {icon: 'server', title: 'Server installation', text: 'Requirements, the four-step web installer, cron, queues and ffmpeg.', to: '/docs/installation/overview/'},
+  {icon: 'server', title: 'Server installation', text: 'Requirements, the three-step web installer, cron, queues and ffmpeg.', to: '/docs/installation/overview/'},
   {icon: 'phone', title: 'Mobile app setup', text: 'Package name, Firebase, your server, your brand, then the store builds.', to: '/docs/app-setup/overview/'},
   {icon: 'globe', title: 'Website setup', text: 'Run the Next.js website, connect it to your panel and deploy it.', to: '/docs/website/overview/'},
   {icon: 'studio', title: 'Admin Panel', text: 'Every screen of the Studio: content, creators, users, money and settings.', to: '/docs/admin/overview/'},

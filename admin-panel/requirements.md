@@ -26,7 +26,7 @@ The web installer checks all of these and marks anything missing in red.
 | **Background work** | One cron entry every minute; supervisor is recommended on a VPS ([details](/admin-panel/background-jobs/)) |
 | **Web server** | Apache or nginx, with the domain pointing at the package's `public` folder |
 | **Upload size** | At least 16 MB for `upload_max_filesize` and `post_max_size` (videos upload in 8 MB pieces), and the same for the web server's body limit (nginx `client_max_body_size` is only 1 MB by default). Higher if you'll install update packages or import AI Studio clips from the browser (up to 300 MB). |
-| **Outgoing HTTPS** | The server must reach WRTeam's license server (to check your purchase code), Firebase, the stores and your video service. |
+| **Outgoing HTTPS** | The server must reach Firebase, the stores and your video service. |
 | **HTTPS** | An SSL certificate on your domain: the app and the website only talk to `https://` servers. |
 
 :::tip[Which server?]
@@ -67,6 +67,6 @@ Step by step: [Prepare a VPS](/admin-panel/vps-server/) or [Shared hosting (cPan
 
 ## Upload size
 
-Episode files upload in 8 MB pieces, and images and documents in the panels go up to 10 MB. Set PHP's `upload_max_filesize` and `post_max_size`, and your web server's body limit (Nginx `client_max_body_size`, 1 MB by default), to at least **16 MB**. To install an update from the Admin Panel, they must also be larger than the update zip ([License and updates](./license-and-updates.md)).
+Episode files upload in 8 MB pieces, and images and documents in the panels go up to 10 MB. Set PHP's `upload_max_filesize` and `post_max_size`, and your web server's body limit (Nginx `client_max_body_size`, 1 MB by default), to at least **16 MB**. To install an update from the Admin Panel, they must also be larger than the update zip ([Updates](./updates.md)).
 
 The largest episode file is set in [Settings › Video pipeline](./settings/video-pipeline.md) (20 GB by default, up to 200 GB), and the longest episode is 15 minutes.

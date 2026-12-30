@@ -9,11 +9,10 @@ The server software (the Admin Panel, the Creator Portal and the API) is install
 ## What you'll need
 
 <Cards
-  columns={2}
+  columns={3}
   items={[
     {icon: 'server', title: 'A server', text: 'A VPS (recommended) or shared hosting with PHP 8.5, MySQL 8 and the ability to run ffmpeg.', to: '/docs/installation/vps-server/'},
     {icon: 'globe', title: 'A domain with HTTPS', text: 'Such as admin.your-domain.com, pointed at the server, with an SSL certificate.', to: '/docs/installation/vps-server/'},
-    {icon: 'shield', title: 'Your purchase code', text: 'From your CodeCanyon downloads page. It is registered to your domain.', to: '/docs/installation/license-and-updates/'},
     {icon: 'book', title: 'An empty MySQL database', text: 'A database name, a user that can create and change tables, and its password.', to: '/docs/installation/web-installer/'},
   ]}
 />
@@ -34,7 +33,7 @@ The web installer checks all of these and marks anything missing in red.
 | **Background work** | One cron entry every minute; supervisor is recommended on a VPS ([details](cron-and-queues.mdx)) |
 | **Web server** | Apache or nginx, with the domain pointing at the package's `public` folder |
 | **Upload size** | At least 16 MB for `upload_max_filesize` and `post_max_size` (videos upload in 8 MB pieces), and the same for the web server's body limit (nginx `client_max_body_size` is only 1 MB by default). Higher if you'll install update packages or import AI Studio clips from the browser (up to 300 MB). |
-| **Outgoing HTTPS** | The server must reach WRTeam's license server (to check your purchase code), Firebase, the stores and your video service. |
+| **Outgoing HTTPS** | The server must reach Firebase, the stores and your video service. |
 | **HTTPS** | An SSL certificate on your domain: the app and the website only talk to `https://` servers. |
 
 ### To prepare the files
@@ -77,7 +76,7 @@ The largest episode file is 20 GB by default (up to 200 GB, set in <Path>Setting
 
 1. **Prepare the server.** Install PHP, MySQL and ffmpeg. Follow [VPS server](vps-server.mdx) or [Shared hosting](shared-hosting.mdx).
 2. **Prepare the files.** Run `composer run setup` in the server's folder, and point your domain at its `public` folder. The same two pages show how.
-3. **Run the web installer.** Open your domain in a browser and complete four screens: requirements, purchase code, database and Owner account. See [Web installer](web-installer.mdx).
+3. **Run the web installer.** Open your domain in a browser and complete three screens: requirements, database and Owner account. See [Web installer](web-installer.mdx).
 4. **Start the background work.** Add the cron line, and on a VPS the queue workers. See [Cron & queues](cron-and-queues.mdx).
 5. **Check video processing.** Make sure ffmpeg is found, or choose Cloudflare Stream. See [Video processing](video-processing.mdx).
 6. **Finish the setup.** Sign in, connect email and Firebase, set your branding and remove the demo data. See [After installation](after-installation.mdx).

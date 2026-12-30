@@ -155,7 +155,7 @@ The Owner is created during installation (by the web installer, or with the `php
 
 - create, edit and delete roles,
 - require two-factor sign-in for the whole team,
-- activate the license and install updates,
+- install updates,
 - change AI Studio's keys and billing,
 - clear the demo data.
 

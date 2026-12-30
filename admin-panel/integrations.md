@@ -21,7 +21,6 @@ eDrama connects to a handful of outside services. Each one's keys go in a card i
 | **Slack** | System alerts | Optional | Settings › Notifications | [Email & alerts](/admin-panel/settings/email/) |
 | **Google Gemini** | AI Studio | Optional | Settings › AI Studio; creators' accounts | [Gemini & YouTube](/admin-panel/settings/ai-studio/) |
 | **YouTube** | Free episodes from YouTube | Optional | Settings › Video pipeline (switch) | [Gemini & YouTube](/admin-panel/settings/ai-studio/) |
-| **WRTeam license server** | Purchase code checks | Yes | Installer; System › License & updates | [License & updates](/admin-panel/license-and-updates/) |
 
 ## Useful links
 

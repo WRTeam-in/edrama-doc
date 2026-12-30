@@ -30,11 +30,10 @@ Some settings are already in `.env` with a `#` in front: remove the `#` to use o
 | `APP_DEBUG` | `false` on a live server, so error pages never show internals. |
 | `DB_*` | The database connection. |
 | `EDRAMA_INSTALLER` | `false` once installed. The installer only opens while this is `true` and no install marker exists. |
-| `EDRAMA_LICENSE_ENFORCED` | `true` once installed: the purchase code is checked (see [License & updates](license-and-updates.mdx)). |
 | `SESSION_DRIVER`, `CACHE_STORE`, `QUEUE_CONNECTION` | All `database`: sessions, cache and the job queue live in MySQL, so no Redis is needed. |
 | `APP_KEY` | Generated once for your install. It signs sessions and encrypts the keys you save in Settings. |
 
-If you move to another domain, change `APP_URL` too: the purchase code is registered to its domain ([License & updates](license-and-updates.mdx#move-to-another-domain)).
+If you move to another domain, change `APP_URL` too ([Move to another domain](updates.mdx#move-to-another-domain)).
 
 ## Settings you might change
 
@@ -101,5 +100,4 @@ You rarely need these. Change one only when a page or WRTeam support tells you t
 | `EDRAMA_FAKE_FIREBASE_TOKENS` | Developer testing only. Never `true` in production. |
 | `APP_KEY` | Changing it makes saved secrets unreadable. If you must replace it, put the old key in `APP_PREVIOUS_KEYS`. |
 | `APP_DEBUG` | `true` shows error details, including secrets, to everyone. Keep it `false`. |
-| `EDRAMA_LICENSE_VALIDATOR_URL`, `EDRAMA_LICENSE_ITEM_ID` | Where and how your purchase code is checked. Changing them stops the license check working. |
 | `EDRAMA_APP_LANGUAGES`, `EDRAMA_VIDEO_PROVIDER` | Starting values the installer uses. Change languages and the video provider in Settings instead. |

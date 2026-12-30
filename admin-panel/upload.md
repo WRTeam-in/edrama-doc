@@ -10,7 +10,6 @@ description: Put the eDrama backend on your server and point your domain at it.
 
 - A domain or sub-domain for the backend, such as `admin.your-domain.com`, with SSL.
 - An empty MySQL 8 database, its user and password (create them in cPanel › **MySQL Databases**, or with your host's tools).
-- Your CodeCanyon purchase code.
 
 :::tip Starting from an empty server?
 Follow the full walkthrough for your hosting first, then come back here: [Prepare a VPS](./vps-server.md) (nginx, PHP 8.5, MySQL 8, ffmpeg and SSL on Ubuntu) or [Install on shared hosting](./shared-hosting.md) (cPanel, the domain's folder, ffmpeg and the single cron line).

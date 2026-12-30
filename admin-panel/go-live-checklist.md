@@ -16,7 +16,7 @@ Use this page as your map. Each line links to the page with the full instruction
 
 <ChecklistItem id="server-prepare">Prepare it: [VPS](/admin-panel/vps-server/) or [shared hosting](/admin-panel/shared-hosting/). The domain points at the package's `public` folder only.</ChecklistItem>
 
-<ChecklistItem id="server-install">Run the [web installer](/admin-panel/installation/): requirements, purchase code, database, Owner account.</ChecklistItem>
+<ChecklistItem id="server-install">Run the [web installer](/admin-panel/installation/): requirements, database, Owner account.</ChecklistItem>
 
 <ChecklistItem id="server-cron">Add the [cron line and queue workers](/admin-panel/background-jobs/), then check <Path>System › System</Path> shows "Cron running".</ChecklistItem>
 

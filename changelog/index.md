@@ -26,7 +26,7 @@ The first release of eDrama.
 - **[Initial release]** Users, balance adjustments (with a second approver), support tickets and push.
 - **[Initial release]** Monetization per region (regions, coin packs, VIP plans, ads, rewards and the fair-play rules), and series shown in some regions only.
 - **[Initial release]** Transactions with refunds and exports, the monthly creator report, Creator revenue, creator statements and recorded payouts.
-- **[Initial release]** Settings, team and roles with 18 permission areas, audit log, System, License & updates and Clear demo data.
+- **[Initial release]** Settings, team and roles with 18 permission areas, audit log, System, Updates and Clear demo data.
 - **[Initial release]** Files on this server, Amazon S3 (or an S3-compatible service) or Cloudflare R2; video on this server with ffmpeg, or on Cloudflare Stream.
 - **[Initial release]** AI Studio with Google Gemini: characters, storyboards, video takes and the episode editor.
 
@@ -40,4 +40,4 @@ The first release of eDrama.
 
 ### Installation
 
-- **[Initial release]** Four-step web installer with demo data, licence activation and one-version-at-a-time update packages. [Installation](/admin-panel/installation/)
+- **[Initial release]** Three-step web installer with demo data, and one-version-at-a-time update packages. [Installation](/admin-panel/installation/)
