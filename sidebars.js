@@ -231,7 +231,7 @@ const sidebars = {
     'integrations/gemini-and-youtube',
   ],
 
-  help: ['help/faqs', 'help/troubleshooting', 'help/support', 'help/changelog'],
+  help: ['help/faqs', 'help/troubleshooting', 'help/support', 'help/how-it-was-made', 'help/changelog'],
 };
 
 export default sidebars;
