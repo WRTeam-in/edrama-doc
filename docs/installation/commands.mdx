@@ -55,13 +55,11 @@ The cron line starts these on their schedule ([Cron & queues](cron-and-queues.md
 
 ## Never on a live server
 
-These exist for WRTeam's development, testing and demo server. They refuse to run in production, or would damage live data:
+These are for local testing and repairs. They refuse to run in production, or would damage live data:
 
 | Command | Why not |
 |---|---|
-| `edrama:seed-demo` | Drops **every table** and rebuilds the database. Local and staging only. |
 | `edrama:demo-data --fresh` | Drops every table before importing. Never in production. |
-| `edrama:load-test-seed` | Creates load-test viewers with coins. Staging and local only. |
 | `edrama:ad-verify` | Fakes an AdMob confirmation, for local testing. |
 | `edrama:video-upload` | Uploads a local file to the video service, for manual checks. |
 | `edrama:repair-encryption --force` | Empties saved secrets the current `APP_KEY` can't read, after a lost key. Without `--force` it only counts them. Keep a copy of `APP_KEY` with your backups so you never need it. |
