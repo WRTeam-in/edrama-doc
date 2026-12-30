@@ -51,6 +51,26 @@ You need these once, to run `composer run setup`. They can be on the server or o
 A small VPS (2 CPU cores, 4 GB of memory) handles a launch comfortably. Video processing is the heaviest job: every upload is turned into four qualities on your server. If your hosting is small, choose **Cloudflare Stream** in <Path>Settings › Storage & video</Path> and your server does no video work at all.
 :::
 
+## Fees from other companies {#outside-fees}
+
+:::warning[Outside services may charge extra fees]
+eDrama connects to services from other companies. They may charge fees, which you pay directly to them. **These fees are not covered by the purchase price of eDrama.**
+:::
+
+| Service | What you may pay for | Needed? |
+|---|---|---|
+| **Firebase** | Usage, such as SMS codes for phone sign-in | Yes |
+| **Google Play**, **Apple App Store** | The developer account, and the store's share of your in-app sales | For each store you publish in |
+| **Google AdMob** | Google's own terms for rewarded ads | If you use ads |
+| **SMTP email provider** | Sending emails | Strongly recommended |
+| **Cloudflare Stream** | Minutes of video stored and watched | Optional, instead of ffmpeg |
+| **Cloudflare R2** | Storage and requests | Optional |
+| **Amazon S3**, or an S3-compatible service | Storage, requests and downloads | Optional |
+| **Google Gemini** | Every image and video AI Studio makes on your key | Optional |
+| **Hosting and domain** | Your server, the public website's hosting and your domain names | Yes |
+
+Prices change, so check each provider's current prices before you start. What each service does, and where its keys go, is in [Integrations](../integrations/overview.mdx).
+
 ## Video: choose who does the work
 
 Every uploaded episode is turned into adaptive streaming video in four qualities (1080p, 720p, 480p and 360p). You choose who does that in <Path>Settings › Storage & video</Path>, and can switch later.
