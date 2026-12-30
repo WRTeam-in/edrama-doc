@@ -91,7 +91,7 @@ Lists every episode with its length, access, status, processing, subtitles and r
 |---|---|
 | **Free episodes** | How many episodes from the start anyone can watch. The paywall sits at the next one. It can't be more than the number of episodes. |
 | **Included in VIP** | VIP members watch every episode without coins. |
-| **Ads can unlock** | Viewers may watch one ad (30 seconds or less) per episode instead of paying. Each region's daily ad limit applies. |
+| **Ads can unlock** | Viewers may watch one rewarded ad per episode instead of paying. Each region's daily ad limit applies. |
 
 ### Where it's shown
 
@@ -120,11 +120,7 @@ A live preview of the **cost card** on the series page, for the region you pick:
 
 ### Fair-play locks
 
-A reminder of the rules that can't be switched off per title: the price lock, unlocks never charge twice, and auto-unlock is off unless the viewer turns it on.
-
-:::note[To confirm]
-This card also lists "A failed rewarded ad still unlocks the episode". The server code does **not** do this: an ad unlocks an episode only once AdMob's server-side verification confirms it was watched to the end (a failed ad unlocks nothing but still counts toward the daily limit). The Ads tab in Monetization describes the code's behaviour correctly. Ask WRTeam which wording is intended.
-:::
+A reminder of the rules that can't be switched off per title: the price lock, unlocks never charge twice, an ad unlocks the episode only once AdMob confirms it was watched to the end, and auto-unlock is off unless the viewer turns it on. An ad that fails unlocks nothing, but it still counts toward the daily limit.
 
 ## Localization tab
 

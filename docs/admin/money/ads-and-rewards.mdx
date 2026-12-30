@@ -17,7 +17,7 @@ eDrama uses **rewarded ads** only: ads a viewer chooses to watch, either to **un
 | **Unlock ads per day** | 6 (Global), 20 (India) | One ad unlocks one episode. |
 | **Rewards ads per day** | Same as unlock | Ads watched for coins. |
 | **Coins per Rewards ad** | 15 | Bonus coins per ad. |
-| **Maximum ad length** | 30 seconds | Never more than 30 seconds. |
+| **Ad length shown in the app** | 30 seconds | The number the app tells viewers. AdMob decides the real length: [set it there too](../../integrations/admob.mdx#set-the-ad-length-and-type). |
 | **Unlock and Rewards ads share one daily limit** | Off | Off: each has its own limit. |
 
 ### AdMob ad units
@@ -36,11 +36,18 @@ In AdMob, open each ad unit › **Server-side verification** and enter the **cal
 ### Locked ad rules
 
 - **1 ad = 1 reward.** Never two ads that turn into six.
-- **Maximum length 30 seconds.**
-- **No playable or interactive ads** in the unlock path.
 - **Paid once AdMob confirms the ad.**
 - **Never show ads to VIP**, anywhere.
 - **Ads never auto-play an unlock**: the viewer always taps to watch.
+
+### Rules you set in AdMob
+
+AdMob decides which ads it sends, so eDrama can't keep these two for you:
+
+- **Ads of 30 seconds at most**: turn off **High-engagement ads** for each app.
+- **No playable or interactive ads**: uncheck the interactive ad type on each rewarded ad unit.
+
+[AdMob: set the ad length and type](../../integrations/admob.mdx#set-the-ad-length-and-type) shows the steps.
 
 ## Rewards
 

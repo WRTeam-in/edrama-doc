@@ -24,11 +24,24 @@ For **every** ad unit: AdMob › Ad units › the unit › **Server-side verific
 An ad unlocks an episode or pays coins **only once AdMob confirms it** through this callback. Without server-side verification, ads play but reward nothing.
 :::
 
-## 3. Enter the units
+## 3. Set the ad length and type {#set-the-ad-length-and-type}
+
+AdMob decides which ads it sends. Two settings there keep ads short and out of the way:
+
+<Steps>
+
+1. **Keep ads to 30 seconds.** In AdMob, open **Apps**, your app, **App settings**, and turn off **High-engagement ads**. They are on by default, and allow rewarded ads of up to 60 seconds. The switch covers AdMob's standard ad units; it doesn't affect partner bidding. Do this for the Android and the iOS app. ([AdMob Help](https://support.google.com/admob/answer/15525707?hl=en))
+2. **Keep playable ads out.** Open each rewarded ad unit's **Advanced settings** and uncheck the interactive **ad type**. ([AdMob Help](https://support.google.com/admob/answer/7311747?hl=en))
+
+</Steps>
+
+Then enter the same number of seconds in <Path>Money › Monetization › Ads</Path> › **Ad length shown in the app**: the app tells viewers that number.
+
+## 4. Enter the units
 
 In <Path>Money › Monetization › Ads</Path>, for each region: **Unlock ad unit ID (Android / iOS)** and **Rewards ad unit ID (Android / iOS)**, plus the daily limits and coins per Rewards ad. A platform without a unit shows no ads in that region.
 
-## 4. Connect the Reporting API (for creator revenue)
+## 5. Connect the Reporting API (for creator revenue)
 
 So the monthly import can read your unlock ads' earnings by country and ad unit (read-only):
 
@@ -45,4 +58,4 @@ Without it, creator revenue's ads pools stay at zero unless set by hand.
 
 ## Rules eDrama enforces
 
-One ad, one reward; 30 seconds at most; no playable or interactive ads in the unlock path; never shown to VIP; never auto-played. AdMob includes interactive ads in a rewarded unit by default: open the unit's **Advanced settings** in AdMob and uncheck the interactive ad type to keep playable ads out.
+One ad, one reward; paid only once AdMob confirms it; never shown to VIP; never auto-played.

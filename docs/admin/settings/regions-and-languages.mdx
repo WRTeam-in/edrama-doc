@@ -34,6 +34,10 @@ The table shows each language's code, source, current pack, **platform coverage*
 
 </Steps>
 
+### Translations included
+
+The download has seven translations besides English, in the server's `resources/language-packs` folder: **Arabic** (`ar`), **French** (`fr`), **Hindi** (`hi`), **Indonesian** (`id`), **Korean** (`ko`), **Portuguese** (`pt`) and **Spanish** (`es`). `ar.json` is the file for the mobile app and `admin-ar.json` the one for the Admin Panel; the others are named the same way. Add the language, then upload its files. If you import the demo data, the app files are uploaded for you.
+
 ### Language files: the rules
 
 - A flat JSON object of `"key": "text"` pairs, UTF-8, **up to 1 MB**, plain text only (no HTML).
@@ -46,7 +50,7 @@ The table shows each language's code, source, current pack, **platform coverage*
 - **Studio language**: the language the Studio opens in for members who haven't picked their own in the top bar.
 
 :::caution[Hindi is already on]
-A fresh install lists **Hindi** as offered in the app, but no Hindi file comes with it. Before you launch, upload its app file, or edit Hindi and turn off **Offered in the app**. Otherwise viewers who pick Hindi see English.
+A fresh install lists **Hindi** as offered in the app, but shows English until you upload its file. Before you launch, upload `resources/language-packs/hi.json` from the download, or edit Hindi and turn off **Offered in the app**.
 :::
 
 ## Reporting currency and exchange rates
