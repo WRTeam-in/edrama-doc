@@ -18,7 +18,7 @@ There are none. You choose the **Owner** email and password in the installer's l
 <details id="faq-composer-npm">
 <summary><strong>Do I need Composer, Node.js or a build step on the server?</strong></summary>
 
-No. The package includes `vendor/` and the built `public/build`. Upload, point the domain at `public`, and run the web installer.
+Yes, once, but not necessarily on the server. The download holds the source code, and `composer run setup` installs the PHP packages and builds the panels' styles. It needs PHP 8.5, Composer 2 and Node.js 22.12 or newer. If your hosting doesn't have them, run the command on your own computer and upload the finished folder. See [VPS server](../installation/vps-server.mdx#6-upload-and-prepare-the-files) or [Shared hosting](../installation/shared-hosting.mdx#3-prepare-the-files).
 
 </details>
 

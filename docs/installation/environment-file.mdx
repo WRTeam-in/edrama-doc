@@ -6,6 +6,8 @@ description: "The server settings kept in .env, what each one does, and when you
 
 The `.env` file in the project folder holds the settings that change only when you deploy: the database connection, the app's address, and a few switches. Almost everything else (branding, keys for Firebase or the stores, prices, features) is set in the Admin Panel instead, so you rarely need to touch this file.
 
+It isn't in the download. `composer run setup` makes it from `.env.example` and gives it an `APP_KEY` of your own, and the web installer fills in the rest. Running the command again never changes a `.env` that already has a key.
+
 :::warning
 `.env` contains your database password and `APP_KEY`, the key that signs every session and encrypts stored secrets. Never share it, never let it be reachable from the web, and keep a copy of `APP_KEY` with your backups: if it is lost, saved keys in Settings can't be read back.
 :::
@@ -30,7 +32,7 @@ Some settings are already in `.env` with a `#` in front: remove the `#` to use o
 | `EDRAMA_INSTALLER` | `false` once installed. The installer only opens while this is `true` and no install marker exists. |
 | `EDRAMA_LICENSE_ENFORCED` | `true` once installed: the purchase code is checked (see [License & updates](license-and-updates.mdx)). |
 | `SESSION_DRIVER`, `CACHE_STORE`, `QUEUE_CONNECTION` | All `database`: sessions, cache and the job queue live in MySQL, so no Redis is needed. |
-| `APP_KEY` | Generated once. It signs sessions and encrypts the keys you save in Settings. |
+| `APP_KEY` | Generated once for your install. It signs sessions and encrypts the keys you save in Settings. |
 
 If you move to another domain, change `APP_URL` too: the purchase code is registered to its domain ([License & updates](license-and-updates.mdx#move-to-another-domain)).
 

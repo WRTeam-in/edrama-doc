@@ -76,22 +76,60 @@ ffmpeg -version | head -1
 
 ffmpeg turns each uploaded episode into streams (**eDrama**). Supervisor keeps the queue workers running ([Cron & queues](cron-and-queues.mdx)).
 
-## 5. Upload the package
+## 5. Install Composer and Node.js
 
-Upload the eDrama server zip to `/var/www/` (with an SFTP program such as FileZilla, or `scp`), then:
+They install eDrama's PHP packages and build its styles (**eDrama**). Composer needs version 2, and Node.js 22.12 or newer:
+
+```bash title="Server"
+apt install -y curl git
+curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
+apt install -y nodejs
+composer --version
+node -v
+```
+
+## 6. Upload and prepare the files
+
+On your computer, make a zip of the folder `Admin Panel Code/PHP_CODE_V<version>` from your download. Upload it to `/var/www/` (with an SFTP program such as FileZilla, or `scp`), then unzip it and name the folder `edrama`. Use the real name of your zip:
 
 ```bash title="Server"
 cd /var/www
-unzip edrama-server.zip -d edrama
+unzip PHP_CODE_V1.0.0.zip
+mv PHP_CODE_V1.0.0 edrama
+cd edrama
+```
+
+Now prepare the files. This takes a few minutes:
+
+```bash title="Server"
+COMPOSER_ALLOW_SUPERUSER=1 composer run setup
+```
+
+This one command:
+
+- creates the `storage` and `bootstrap/cache` folders,
+- creates `.env` from `.env.example`, with an `APP_KEY` of your own,
+- installs the PHP packages into `vendor`,
+- builds the panels' styles and scripts into `public/build`.
+
+You can run it again at any time: it keeps your `.env` and your `APP_KEY`.
+
+Then remove the build tools and give the files to the web server:
+
+```bash title="Server"
+rm -rf /var/www/edrama/node_modules
 chown -R www-data:www-data /var/www/edrama
 find /var/www/edrama -type d -exec chmod 755 {} \;
 find /var/www/edrama -type f -exec chmod 644 {} \;
 chmod -R 775 /var/www/edrama/storage /var/www/edrama/bootstrap/cache
 ```
 
-Use the zip's real name. Check that the hidden `.env` file arrived: `ls -la /var/www/edrama/.env`.
+:::tip[No Composer or Node.js on the server?]
+Run `composer run setup` on your own computer and upload the finished folder, as on [Shared hosting](shared-hosting.mdx#3-prepare-the-files).
+:::
 
-## 6. Configure nginx
+## 7. Configure nginx
 
 Create the site file:
 
@@ -135,7 +173,7 @@ ln -s /etc/nginx/sites-available/edrama /etc/nginx/sites-enabled/
 nginx -t && systemctl reload nginx
 ```
 
-## 7. Point your domain and add HTTPS
+## 8. Point your domain and add HTTPS
 
 At your domain provider, add an **A record** for `admin.your-domain.com` with your server's IP address. Once it resolves (usually minutes), add a free Let's Encrypt certificate:
 
@@ -144,7 +182,7 @@ apt install -y certbot python3-certbot-nginx
 certbot --nginx -d admin.your-domain.com
 ```
 
-## 8. Run the installer
+## 9. Run the installer
 
 Open `https://admin.your-domain.com` in your browser. The installer starts by itself: continue with [Web installer](web-installer.mdx).
 

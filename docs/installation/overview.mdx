@@ -4,7 +4,7 @@ sidebar_label: "Overview & requirements"
 description: "What you need before installing the eDrama Admin Panel, and the order of the installation steps."
 ---
 
-The server software (the Admin Panel, the Creator Portal and the API) is installed once, on a server you control. The package already contains everything it needs to run: you do **not** need to install Composer or Node.js on the server, and you never run a build step.
+The server software (the Admin Panel, the Creator Portal and the API) is installed once, on a server you control. The download holds the source code. Before you open the web installer, one command, `composer run setup`, installs its PHP packages and builds its styles. Run it on your server, or on your own computer if your hosting has no Composer or Node.js.
 
 ## What you'll need
 
@@ -37,6 +37,17 @@ The web installer checks all of these and marks anything missing in red.
 | **Outgoing HTTPS** | The server must reach WRTeam's license server (to check your purchase code), Firebase, the stores and your video service. |
 | **HTTPS** | An SSL certificate on your domain: the app and the website only talk to `https://` servers. |
 
+### To prepare the files
+
+You need these once, to run `composer run setup`. They can be on the server or on your own computer.
+
+| Requirement | Details |
+|---|---|
+| **PHP on the command line** | 8.5.0 or newer, with the extensions listed above |
+| **Composer** | Version 2 ([getcomposer.org](https://getcomposer.org/download/)) |
+| **Node.js** | 22.12 or newer; 24 (LTS) is best ([nodejs.org](https://nodejs.org/)). It only builds the panels' styles: nothing runs on Node.js afterwards. |
+| **Internet access** | Composer and npm download the packages. |
+
 :::tip[Which server?]
 A small VPS (2 CPU cores, 4 GB of memory) handles a launch comfortably. Video processing is the heaviest job: every upload is turned into four qualities on your server. If your hosting is small, choose **Cloudflare Stream** in <Path>Settings › Storage & video</Path> and your server does no video work at all.
 :::
@@ -64,36 +75,47 @@ The largest episode file is 20 GB by default (up to 200 GB, set in <Path>Setting
 
 <Steps>
 
-1. **Prepare the server.** Install PHP, MySQL and ffmpeg, upload the package and point your domain at its `public` folder. Follow [VPS server](vps-server.mdx) or [Shared hosting](shared-hosting.mdx).
-2. **Run the web installer.** Open your domain in a browser and complete four screens: requirements, purchase code, database and Owner account. See [Web installer](web-installer.mdx).
-3. **Start the background work.** Add the cron line, and on a VPS the queue workers. See [Cron & queues](cron-and-queues.mdx).
-4. **Check video processing.** Make sure ffmpeg is found, or choose Cloudflare Stream. See [Video processing](video-processing.mdx).
-5. **Finish the setup.** Sign in, connect email and Firebase, set your branding and remove the demo data. See [After installation](after-installation.mdx).
+1. **Prepare the server.** Install PHP, MySQL and ffmpeg. Follow [VPS server](vps-server.mdx) or [Shared hosting](shared-hosting.mdx).
+2. **Prepare the files.** Run `composer run setup` in the server's folder, and point your domain at its `public` folder. The same two pages show how.
+3. **Run the web installer.** Open your domain in a browser and complete four screens: requirements, purchase code, database and Owner account. See [Web installer](web-installer.mdx).
+4. **Start the background work.** Add the cron line, and on a VPS the queue workers. See [Cron & queues](cron-and-queues.mdx).
+5. **Check video processing.** Make sure ffmpeg is found, or choose Cloudflare Stream. See [Video processing](video-processing.mdx).
+6. **Finish the setup.** Sign in, connect email and Firebase, set your branding and remove the demo data. See [After installation](after-installation.mdx).
 
 </Steps>
 
 ## What's in the download
 
-Your CodeCanyon download holds one zip per part, each named with its version:
+Your CodeCanyon download holds one folder per part, each named with its version:
 
-| Zip | What it is | Guide |
+| Folder | What it is | Guide |
 |---|---|---|
-| `edrama-backend-<version>.zip` | The server: Admin Panel, Creator Portal, API and installer | This section |
-| `edrama-app-<version>.zip` | The Flutter app for Android and iOS | [Mobile app setup](../app-setup/overview.mdx) |
-| `edrama-website-<version>.zip` | The public website (Next.js) | [Website](../website/overview.mdx) |
+| `Admin Panel Code/PHP_CODE_V<version>` | The server: Admin Panel, Creator Portal, API and installer | This section |
+| `App Code/edrama-app-<version>` | The Flutter app for Android and iOS | [Mobile app setup](../app-setup/overview.mdx) |
+| `Web Code/edrama-website-<version>` | The public website (Next.js) | [Website](../website/overview.mdx) |
 
-Inside the backend zip:
+Inside the server's folder:
 
 | Folder or file | What it is |
 |---|---|
 | `app`, `bootstrap`, `config`, `database`, `lang`, `resources`, `routes` | The application. |
-| `vendor` | Every PHP library it uses, already included. |
 | `public` | The only folder the internet should see. Your domain points here. |
-| `public/build` | The panels' styles and scripts, already built. |
-| `storage` | Logs, sessions, uploads (when files stay on this server). |
-| `.env` | The settings file. The installer fills it in. Some computers hide files whose names start with a dot: make sure it is uploaded. |
+| `.env.example` | The starting settings. `composer run setup` makes your own `.env` from it. |
+| `composer.json`, `composer.lock`, `package.json`, `package-lock.json` | The packages eDrama uses, with their exact versions. |
 | `.htaccess` | Used only when your domain can't point at `public` (see [Shared hosting](shared-hosting.mdx)). |
 | `docs/deploy/` | A ready-made `supervisor.conf` ([Cron & queues](cron-and-queues.mdx)) and `ffmpeg-shared-hosting.md` ([Video processing](video-processing.mdx)). |
 | `artisan` | The command-line tool for the [server commands](commands.mdx). |
+
+`composer run setup` adds these. They aren't in the download:
+
+| Folder or file | What it is |
+|---|---|
+| `vendor` | The PHP packages. |
+| `public/build`, `public/css`, `public/js`, `public/fonts` | The panels' styles, scripts and fonts. |
+| `storage`, `bootstrap/cache` | Logs, sessions, compiled pages, and uploads when files stay on this server. |
+| `.env` | Your settings, with an `APP_KEY` of your own. The installer fills in the rest. |
+| `node_modules` | Only used to build the styles. You can delete it afterwards. |
+
+Some computers hide files whose names start with a dot, such as `.env` and `.htaccess`. Make sure they are uploaded too.
 
 <HelpBanner title="Want WRTeam to install it?" text="Our team can prepare the server, run the installer and set up cron, queues and ffmpeg for you." />

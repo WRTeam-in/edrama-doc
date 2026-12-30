@@ -19,23 +19,62 @@ Then, in **Select PHP Version › Options** (or **MultiPHP INI Editor**):
 
 Open **MySQL Databases**: create a database, create a user, and add the user to the database with **All privileges**. Write down the full names (cPanel adds your account name as a prefix, such as `myacct_edrama`) and the password.
 
-## 3. Upload the package
+## 3. Prepare the files
 
-Open **File Manager**, upload the eDrama server zip and **Extract** it.
+The download holds the source code. One command installs the PHP packages and builds the panels' styles. Most shared hosts have no Node.js, so run it on your own computer and upload the finished folder.
+
+<Tabs>
+<TabItem value="computer" label="On your own computer">
+
+<Steps>
+
+1. **Install the tools.** You need PHP 8.5 with the extensions listed above, [Composer 2](https://getcomposer.org/download/) and [Node.js 24](https://nodejs.org/) (22.12 or newer works). On Windows and macOS, [Laravel Herd](https://herd.laravel.com/) can install all three.
+2. **Open a terminal in the server's folder**, `Admin Panel Code/PHP_CODE_V<version>` in your download.
+3. **Run the command.** It takes a few minutes and needs internet access:
+
+   ```bash title="Your computer"
+   composer run setup
+   ```
+
+4. **Delete the `node_modules` folder.** It was only needed for the build.
+5. **Make a zip of the folder's contents**, with the hidden files `.env` and `.htaccess`.
+
+</Steps>
+
+:::warning[Don't run the installer on your computer]
+Upload the folder right after the command finishes. If you open the site on your computer and complete the installer there, its settings go to your hosting too, and the installer stays closed.
+:::
+
+</TabItem>
+<TabItem value="hosting" label="On the hosting (with a terminal)">
+
+If your hosting has **Terminal** or SSH access with Composer 2 and Node.js 22.12 or newer, upload the folder first (step 4), then run this in it:
+
+```bash title="Server"
+composer run setup
+rm -rf node_modules
+```
+
+</TabItem>
+</Tabs>
+
+## 4. Upload the files
+
+Open **File Manager**, upload your zip and **Extract** it.
 
 Most hosts ask you to put a site in `public_html`. You have two options:
 
 <Tabs>
 <TabItem value="best" label="Best: point the domain at public">
 
-Extract the package into its own folder, such as `/home/myacct/edrama`. Then, in **Domains** (or **Addon Domains / Subdomains**), set the domain's **Document Root** to `/home/myacct/edrama/public`.
+Extract the files into their own folder, such as `/home/myacct/edrama`. Then, in **Domains** (or **Addon Domains / Subdomains**), set the domain's **Document Root** to `/home/myacct/edrama/public`.
 
 Nothing outside `public` can then be reached from the web.
 
 </TabItem>
 <TabItem value="htaccess" label="If you can't change the document root">
 
-Extract everything into the folder your domain already uses (such as `public_html`), **including the hidden `.htaccess` file** at the top of the package. That file serves the app from `public` and keeps everything else (the `.env` file, logs and code) out of reach.
+Extract everything into the folder your domain already uses (such as `public_html`), **including the hidden `.htaccess` file**. That file serves the app from `public` and keeps everything else (the `.env` file, logs and code) out of reach.
 
 File Manager hides files that start with a dot: turn on **Settings › Show Hidden Files** to check that `.htaccess` and `.env` are there.
 
@@ -46,15 +85,15 @@ File Manager hides files that start with a dot: turn on **Settings › Show Hidd
 Open `https://your-domain.com/.env` in your browser. You must see an error page, **not** a list of settings. If you see the settings, anyone can read your database password: fix the document root or upload the `.htaccess` file. The installer and the System page both run this check and warn you.
 :::
 
-## 4. Set up ffmpeg (or skip it)
+## 5. Set up ffmpeg (or skip it)
 
 Shared hosts can't install system programs, but most let you run a ready-made ffmpeg from your home folder. Follow [Video processing › Shared hosting](video-processing.mdx#shared-hosting). If your host refuses, choose **Cloudflare Stream** later in <Path>Settings › Storage & video</Path>.
 
-## 5. Run the installer
+## 6. Run the installer
 
 Open your domain in the browser and follow [Web installer](web-installer.mdx).
 
-## 6. Add the cron line
+## 7. Add the cron line
 
 In cPanel, open **Cron Jobs**, choose **Once Per Minute** (`* * * * *`) and add the command shown on <Path>System › System</Path> under **Server setup** after you sign in. It looks like this:
 

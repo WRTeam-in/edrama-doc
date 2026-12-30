@@ -10,7 +10,11 @@ Find the symptom, check the likely cause, apply the fix. Most problems show up f
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| The installer shows **Folder permissions** | The web server can't write `storage`, `bootstrap/cache` or `.env`. | Folders 755/775, files 644/664, owned by the site's user. Upload the hidden `.env` if missing. |
+| The site shows **eDrama isn't prepared yet** | The PHP packages (`vendor`) or `.env` are missing. | Run `composer run setup` in the project folder, or run it on your computer and upload the finished folder. |
+| `composer run setup` stops with **Your requirements could not be resolved** | The PHP on the command line is older than 8.5, or an extension is missing. | Check `php -v` and `php -m`; install PHP 8.5 with the [listed extensions](../installation/overview.mdx#server-requirements). |
+| `composer run setup` stops with **npm: command not found** | Node.js isn't installed. | Install Node.js 24, or run the command on your own computer. |
+| *Vite manifest not found* on the sign-in page | The styles weren't built. | Run `composer run setup` again, or upload the `public/build` folder from your computer. |
+| The installer shows **Folder permissions** | The web server can't write `storage`, `bootstrap/cache` or `.env`. | Folders 755/775, files 644/664, owned by the site's user. If one of them isn't there at all, run `composer run setup`. |
 | *Connected, but the tables could not be created* | The database user can't create tables. | Give it All privileges on the database; press Continue again. |
 | A 500 error page after installing | Wrong permissions, or a missing PHP extension. | Check `storage/logs/laravel.log`; the System page names permission problems. |
 | `/.env` opens in the browser | The domain points at the project folder. | Point it at `public`, or upload the package's `.htaccess`. Then change the DB password and `APP_KEY`. |

@@ -4,7 +4,7 @@ sidebar_label: "Web installer"
 description: "The four screens of the eDrama installer: requirements, purchase code, database and Owner account."
 ---
 
-The installer runs in your browser the first time you open your domain. It takes about five minutes and has four steps. When it finishes, it closes itself for good: `/install` then answers "not found".
+The installer runs in your browser the first time you open your domain, after you [prepared the files](overview.mdx#to-prepare-the-files) with `composer run setup`. It takes about five minutes and has four steps. When it finishes, it closes itself for good: `/install` then answers "not found".
 
 <Screen
   id="installer-requirements"
@@ -31,9 +31,10 @@ The installer checks:
 
 - **PHP** 8.5 or newer, and each required extension.
 - **Writable folders and files**: `storage` and its subfolders, `bootstrap/cache` and `.env`.
+- **Styles and scripts**: that the panels' styles are built (`public/build`). This shows only when they are missing.
 - **Hidden files**: that `https://your-domain.com/.env` can't be opened from the web.
 
-Fix anything marked **Missing**, then choose **Check again**. If the installer can't even write its own files, it shows a **Folder permissions** page listing what to fix: give folders `755` (or `775`) and files `644` (or `664`), owned by the account the site runs as.
+Fix anything marked **Missing**, then choose **Check again**. If the installer can't even write its own files, it shows a **Folder permissions** page listing what to fix: give folders `755` (or `775`) and files `644` (or `664`), owned by the account the site runs as. If a folder or `.env` isn't there at all, run `composer run setup` again: it creates them.
 
 ## Step 2: Purchase code
 
@@ -96,6 +97,8 @@ php artisan edrama:demo-data
 
 | Message | What to do |
 |---|---|
+| **eDrama isn't prepared yet** | The PHP packages or `.env` are missing. Run `composer run setup` in the project folder, or run it on your own computer and upload the finished folder ([how](shared-hosting.mdx#3-prepare-the-files)). |
+| **The panels' styles and scripts aren't built yet** | `public/build` is missing. Run `composer run setup` again and check that it ends without an error. If the server has no Node.js, run it on your own computer and upload the `public/build` folder. |
 | **The .env file could not be written** | PHP must be able to write `.env` (and ideally the project folder, so it can save it safely). Fix the permissions as on [Step 1](#step-1-requirements), then try again. |
 | **Could not connect to the database** | Check the host (often `localhost` on shared hosting), the port (`3306`), the database name, the user and the password, and that the user has all privileges on that database. |
 | **The install could not finish** | The message says why. Fix it and press **Install** again: what was already set up is kept. |

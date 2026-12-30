@@ -19,6 +19,7 @@ If `php -v` doesn't print **8.5**, use the full path of PHP 8.5 instead of `php`
 
 | Command | What it does |
 |---|---|
+| `composer run setup` | Prepares a fresh copy: creates the folders and `.env`, installs the PHP packages and builds the panels' styles. It keeps a `.env` that already has an `APP_KEY`. See [Prepare the files](overview.mdx#to-prepare-the-files). |
 | `php artisan edrama:create-owner` | Creates the **Owner** once, if the installer didn't. It asks for the name, email and password (twice), and refuses when an Owner already exists. For a deploy script, it reads `EDRAMA_OWNER_NAME`, `EDRAMA_OWNER_EMAIL` and `EDRAMA_OWNER_PASSWORD` from `.env` instead: remove the password from `.env` once the Owner exists. |
 | `php artisan edrama:demo-data` | Imports the demo data (dramas, creators, viewers and their activity). Adds nothing if it's already there. On a live server it asks to confirm first; `--force` skips the question. |
 | `php artisan edrama:review-account <email>` | Creates, or resets, an app account that signs in with **email and password**, for store reviewers and testers. [More below](#store-reviewer-account). |
