@@ -46,7 +46,7 @@ The top shows the user at a glance: **balance**, **lifetime spend**, **VIP** (an
 |---|---|
 | **Wallet & ledger** | Total, **paid** and **bonus** coins (bonus is spent first; when the next bonus coins expire), and a **reconcile check** that the balance equals the sum of its ledger rows. Then the **ledger**: every coin movement, newest first, with the balance after it. Open a row's **Details** to see what the viewer sees, who made it, and what it was for (the purchase, unlock, refund or Series Pass). |
 | **Unlocks** | Every episode they can watch and how: coins, ad, Series Pass, VIP, free or grant, with coins used. |
-| **Purchases** | Coin pack purchases with store, product, amount, coins credited (paid + bonus), status and the receipt check. |
+| **Purchases** | Coin pack purchases with store, product, amount, coins credited (paid + bonus), status and the receipt check. Below them, **Manual payments** paid outside the app. |
 | **VIP** | Every subscription: plan, store, status, next charge, auto-renew and start date. |
 | **Progress** | Where they stopped in each episode, and whether they finished it. |
 | **Activity** | Sign-ins (time, method, device, IP address) and devices (platform, app version, OS version, last seen). |
@@ -61,9 +61,31 @@ Ledger rows are **never edited or deleted**. A correction is always a new row. I
 |---|---|---|
 | **Adjust balance** | Balance adjustments (Edit) | Adds or removes paid or bonus coins with a reason the viewer sees. Over the approval limit, a second member must approve. See [Balance adjustments](balance-adjustments.mdx). |
 | **Grant episode** | Users (Edit) | Gives access to released episodes of a live title with **no coins moving and no revenue share**, for example after a playback outage. Episodes already unlocked are skipped. Needs a reason. |
+| **Record payment** | Owner only | Adds a coin pack or VIP plan the viewer paid for outside the app. See [Manual payments](#manual-payments). |
 | **Change region** | Users (Edit) | Moves the viewer to another active region: coin packs, VIP plans and prices follow it from their next app start. Their coins, purchases, unlocks, Series Passes and locked prices stay as they are. A viewer who has paid needs the extra tick **Move a viewer who has paid**. |
 | **Ban account** | Users (Edit) | Their sign-in stops working at once; the app stops working for them on their next request. Purchases, ledger and unlocks stay. Needs a reason. |
 | **Unban account** | Users (Edit) | They can sign in again with everything they had. Needs a reason. |
+
+## Manual payments {#manual-payments}
+
+When someone paid you **outside the app** (a bank transfer, UPI, a card, a payment link or cash), the Owner records it on that viewer's page. Do it once the money has arrived: the coins or VIP reach the viewer at once, and the payment counts as revenue.
+
+<Steps>
+
+1. Open the viewer's page and choose **Record payment**.
+2. Choose what was paid for: a **Coin pack** or a **VIP plan** that the app offers this viewer.
+3. Enter the **Amount received**, how it was paid, the **Payment reference** and the date. Each reference can be recorded once.
+4. Choose **Record payment**.
+
+</Steps>
+
+- **VIP** lasts for one plan period and never renews by itself. It can't be recorded while the viewer has VIP from Google Play or the App Store.
+- **Guests** must sign in first. Banned and deleted accounts can't take a payment.
+- **Refunds:** send the money back yourself, then choose **Record refund** under **Purchases › Manual payments**. You decide whether the coins are taken back; coins already spent stay spent. For VIP, only the time still ahead is taken back.
+
+:::warning
+Google Play and the App Store have their own rules about selling digital content outside their payment systems. Read them before you offer another way to pay.
+:::
 
 ## Guests
 

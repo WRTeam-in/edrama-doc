@@ -18,14 +18,14 @@ There are none. You choose the **Owner** email and password in the installer's l
 <details id="faq-composer-npm">
 <summary><strong>Do I need Composer, Node.js or a build step on the server?</strong></summary>
 
-Yes, once, but not necessarily on the server. The download holds the source code, and `composer run setup` installs the PHP packages and builds the panels' styles. It needs PHP 8.5, Composer 2 and Node.js 22.12 or newer. If your hosting doesn't have them, run the command on your own computer and upload the finished folder. See [VPS server](../installation/vps-server.mdx#6-upload-and-prepare-the-files) or [Shared hosting](../installation/shared-hosting.mdx#3-prepare-the-files).
+Yes, once, but not necessarily on the server. The download holds the source code, and `composer run setup` installs the PHP packages and builds the panels' styles. It needs PHP 8.5 or 8.6, Composer 2 and Node.js 22.12 or newer. If your hosting doesn't have them, run the command on your own computer and upload the finished folder. See [VPS server](../installation/vps-server.mdx#6-upload-and-prepare-the-files) or [Shared hosting](../installation/shared-hosting.mdx#3-prepare-the-files).
 
 </details>
 
 <details id="faq-shared-hosting">
 <summary><strong>Can I install eDrama on shared hosting?</strong></summary>
 
-Yes, if you can choose PHP 8.5 and allow `proc_open`. Video processing needs ffmpeg in your home folder, or use Cloudflare Stream so your server does no video work. One cron line runs both the schedule and the queues. See [Shared hosting](../installation/shared-hosting.mdx).
+Yes, if you can choose PHP 8.5 or 8.6 and allow `proc_open`. Video processing needs ffmpeg in your home folder, or use Cloudflare Stream so your server does no video work. One cron line runs both the schedule and the queues. See [Shared hosting](../installation/shared-hosting.mdx).
 
 </details>
 
@@ -60,7 +60,7 @@ The installer closes itself once the install finishes: sign in at `/admin` inste
 <details id="faq-install-missing">
 <summary><strong>The installer marks something "Missing".</strong></summary>
 
-Your server lacks a PHP extension, runs PHP below 8.5, or a folder isn't writable. Fix the items marked **Missing** (or ask your host), then choose **Check again**. See [Server installation](../installation/overview.mdx#server-requirements).
+Your server lacks a PHP extension, runs a PHP version other than 8.5 or 8.6, or a folder isn't writable. Fix the items marked **Missing** (or ask your host), then choose **Check again**. See [Server installation](../installation/overview.mdx#server-requirements).
 
 </details>
 

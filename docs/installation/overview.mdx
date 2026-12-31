@@ -11,7 +11,7 @@ The server software (the Admin Panel, the Creator Portal and the API) is install
 <Cards
   columns={3}
   items={[
-    {icon: 'server', title: 'A server', text: 'A VPS (recommended) or shared hosting with PHP 8.5, MySQL 8 and the ability to run ffmpeg.', to: '/docs/installation/vps-server/'},
+    {icon: 'server', title: 'A server', text: 'A VPS (recommended) or shared hosting with PHP 8.5 or 8.6, MySQL 8 and the ability to run ffmpeg.', to: '/docs/installation/vps-server/'},
     {icon: 'globe', title: 'A domain with HTTPS', text: 'Such as admin.your-domain.com, pointed at the server, with an SSL certificate.', to: '/docs/installation/vps-server/'},
     {icon: 'book', title: 'An empty MySQL database', text: 'A database name, a user that can create and change tables, and its password.', to: '/docs/installation/web-installer/'},
   ]}
@@ -23,7 +23,7 @@ The web installer checks all of these and marks anything missing in red.
 
 | Requirement | Details |
 |---|---|
-| **PHP** | 8.5.0 or newer |
+| **PHP** | 8.5 or 8.6 |
 | **PHP extensions** | bcmath, ctype, curl, fileinfo, gd, intl, json, mbstring, openssl, pdo_mysql, sodium, tokenizer, xml, zip |
 | **PHP function** | `proc_open` must be allowed (not in `disable_functions`): the cron line starts each task through it, and ffmpeg runs through it |
 | **Recommended** | The `pcntl` extension, so a background job that hangs is stopped at its time limit |
@@ -42,7 +42,7 @@ You need these once, to run `composer run setup`. They can be on the server or o
 
 | Requirement | Details |
 |---|---|
-| **PHP on the command line** | 8.5.0 or newer, with the extensions listed above |
+| **PHP on the command line** | 8.5 or 8.6, with the extensions listed above |
 | **Composer** | Version 2 ([getcomposer.org](https://getcomposer.org/download/)) |
 | **Node.js** | 22.12 or newer; 24 (LTS) is best ([nodejs.org](https://nodejs.org/)). It only builds the panels' styles: nothing runs on Node.js afterwards. |
 | **Internet access** | Composer and npm download the packages. |
@@ -66,7 +66,7 @@ eDrama connects to services from other companies. They may charge fees, which yo
 | **Cloudflare Stream** | Minutes of video stored and watched | Optional, instead of ffmpeg |
 | **Cloudflare R2** | Storage and requests | Optional |
 | **Amazon S3**, or an S3-compatible service | Storage, requests and downloads | Optional |
-| **Google Gemini** | Every image and video AI Studio makes on your key | Optional |
+| **Google Gemini** | Every image and video AI Studio makes on your key, and the [support assistant](../admin/system/support-assistant.mdx)'s answers | Optional, both off at first |
 | **Hosting and domain** | Your server, the public website's hosting and your domain names | Yes |
 
 Prices change, so check each provider's current prices before you start. What each service does, and where its keys go, is in [Integrations](../integrations/overview.mdx).

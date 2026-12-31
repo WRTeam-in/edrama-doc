@@ -37,6 +37,19 @@ description: "Check the scheduler, scheduled tasks, queues and failed jobs, and 
 
 When a task or job fails, the team is alerted by email, Slack and the bell (at most once per job per 15 minutes). Set where alerts go in <Path>Settings › Notifications › System alerts</Path>.
 
+## Automatic setup {#automatic-setup}
+
+**Set up automatically**, on the **Server setup** card, prepares the server without a terminal. Only the Owner can run it.
+
+| It does | How |
+|---|---|
+| **Cron job** | Adds eDrama's one cron line to the crontab of the website's own user. Every other line in it stays. If the scheduler already runs, nothing changes. |
+| **Video processing (ffmpeg)** | If no ffmpeg works on the server, it downloads one from johnvansickle.com, checks it against a fixed SHA-256 fingerprint and puts it in eDrama's `storage/app/ffmpeg` folder. This takes a minute or two in the background. |
+
+It never uses root access and installs nothing system-wide. Before it starts, a window lists exactly what will change.
+
+It works on **Linux** servers (x86_64 and arm64) where PHP may start programs. Everywhere else, the card says why and shows the steps to do by hand.
+
 ## Warnings
 
 System checks the server and shows a red card when something is unsafe:

@@ -141,6 +141,8 @@ const sidebars = {
         'admin/system/audit-log',
         'admin/system/system-health',
         'admin/system/updates',
+        'admin/system/backups',
+        'admin/system/support-assistant',
         'admin/system/clear-demo-data',
       ],
     },

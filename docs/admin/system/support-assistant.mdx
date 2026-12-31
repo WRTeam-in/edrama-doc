@@ -1,0 +1,73 @@
+---
+title: "Support assistant"
+sidebar_label: "Support assistant"
+description: "An optional chat in the Admin Panel that answers your team's questions about eDrama from the documentation, with Google Gemini."
+---
+
+The **support assistant** is a chat button in the corner of the Admin Panel. Your team asks how to do something in eDrama, and it answers from the documentation, with links to the pages it used.
+
+It is **optional and off** until the Owner switches it on. eDrama works fully without it.
+
+:::warning[It uses Google Gemini, and Google may charge you]
+**Google Gemini**, an AI service, writes the answers on **your own API key**. Google may charge you for them. These fees are not covered by the purchase price of eDrama.
+:::
+
+**Only the Owner** can switch it on and change its settings. Once it is set up, every signed-in team member can use the chat, whatever their role. Viewers, creators, the app and the public website never see it.
+
+## Switch it on
+
+You need a **Gemini API key**: create one at [Google AI Studio](https://aistudio.google.com/apikey).
+
+<Steps>
+
+1. Sign in as the **Owner** and open `/ai-support` on your Admin Panel's domain, such as `https://admin.your-domain.com/ai-support`. It isn't in the menu.
+2. Under **General**, turn on **Enable AI support** and **Show chat widget**.
+3. Under **AI provider**, paste your key into **API key** and choose a **Model**. **Refresh models** lists the ones your key can use.
+4. Choose **Save settings**. The key is stored encrypted and is never shown again.
+5. Open the **Products & Documentation** tab and add the documentation it answers from:
+
+   | Field | Value |
+   |---|---|
+   | **Product name** | `eDrama` |
+   | **Product slug** | `edrama` |
+   | **Documentation base URL** | `https://wrteam-in.github.io/edrama-doc/docs` |
+   | **Sitemap URL** | `https://wrteam-in.github.io/edrama-doc/sitemap.xml` |
+
+6. Choose **Save product**, then **Sync all**, and wait until the sync is completed.
+
+</Steps>
+
+The chat button appears for your team once the key, the model and the documentation are in place. Until then only the Owner sees it, with a list of what is missing.
+
+## What is sent to Google
+
+- The question a member types, and the parts of the documentation that match it.
+- For a follow-up question, also the question and answer before it.
+- To see whether a question was answered before, earlier questions that look like it.
+
+eDrama adds no viewers, purchases or other data of yours. Tell your team not to type personal data, passwords or keys into the chat.
+
+Questions and answers are saved in your own database. A question that was answered before gets the saved answer when it can, which costs less than a new one. AI answers can be wrong, so check the linked page before you change something important.
+
+## Limit the cost
+
+- Lower **Visitor messages per minute** and **Visitor messages per hour** under **Rate limiting**.
+- Lower **Maximum response length** under **AI behavior**.
+- Set a budget for the key's project in your Google account.
+
+## Switch it off
+
+Turn off **Enable AI support** at `/ai-support` and choose **Save settings**. The button disappears, and no more questions are sent to Google.
+
+## Settings in `.env`
+
+You don't need these when you use `/ai-support`: **what you save there comes first.** After changing `.env`, run `php artisan config:cache`.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `AI_SUPPORT_ENABLED` | `false` | Whether the assistant is on, until you save the page once. |
+| `AI_SUPPORT_API_KEY` | empty | The Gemini API key, when none is saved on the page. |
+| `AI_SUPPORT_MODEL` | `gemini-3.5-flash-lite` | The model that answers. Google retires models often; change it when it does. |
+| `AI_SUPPORT_FALLBACK_MODELS` | `gemini-3.6-flash,gemini-3.5-flash` | The models tried next when Google can't use the first one. |
+
+The other optional ones are in `.env.example`.

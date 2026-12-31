@@ -13,6 +13,10 @@ Every episode you upload is turned into **adaptive streams**: copies at 1080p, 7
 
 You switch between them in <Path>Settings › Storage & video</Path>. Videos already uploaded keep playing from wherever they are.
 
+## Automatically
+
+On a Linux server that allows it, the Owner can choose **Set up automatically** in <Path>System › System</Path>: it installs ffmpeg for you. See [Automatic setup](../admin/system/system-health.mdx#automatic-setup). If it can't, follow the steps for your server below.
+
 ## On a VPS
 
 One command:
@@ -38,7 +42,7 @@ You can't install programs on shared hosting, but most hosts let you run a ready
    uname -m
    ```
 
-   You need PHP **8.5**, `bool(true)`, and usually `x86_64`. If `proc_open` is `false`, remove it from `disable_functions` in **Select PHP Version › Options** (or ask your host). If `uname -m` prints `aarch64`, use `arm64` instead of `amd64` below.
+   You need PHP **8.5** or **8.6**, `bool(true)`, and usually `x86_64`. If `proc_open` is `false`, remove it from `disable_functions` in **Select PHP Version › Options** (or ask your host). If `uname -m` prints `aarch64`, use `arm64` instead of `amd64` below.
 
 2. **Download ffmpeg into your home folder.**
 

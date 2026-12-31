@@ -56,15 +56,19 @@ If you move to another domain, change `APP_URL` too ([Move to another domain](up
 | `EDRAMA_ANDROID_SHA256` | empty | Your app's signing fingerprints (comma-separated), for the same. |
 | `EDRAMA_IOS_APP_ID` | empty | `TEAMID.bundle.id`, for iOS share links. |
 | `EDRAMA_PLAYBACK_URL_TTL_SECONDS` | `600` | How long a signed playback link works. |
+| `EDRAMA_BACKUPS_KEEP` | `7` | How many [database backups](../admin/system/backups.mdx) are kept. |
 | `EDRAMA_UPDATE_MAX_MB` | `300` | The largest update package accepted. |
 | `EDRAMA_AI_CLIP_MAX_MB`, `EDRAMA_AI_CLIP_MAX_SECONDS`, `EDRAMA_AI_CLIPS_PER_SERIES` | `300`, `1800`, `200` | Limits for videos imported into AI Studio. |
 | `EDRAMA_SUPPORT_REPLY_HOURS` | `24` | The reply time the app's Help screen promises. |
+| `EDRAMA_DOCS_URL` | `https://wrteam-in.github.io/edrama-doc/docs/` | Where the [help links in Settings](../admin/settings/overview.mdx#help-links) go: our online documentation. Leave it empty (`EDRAMA_DOCS_URL=`) to hide them. The HTML pages in your download have other addresses, so the links can't point to those. |
 | `EDRAMA_SLOW_QUERY_MS` | `500` | Log database queries slower than this. |
 | `EDRAMA_API_RATE_LIMIT_PER_MINUTE` | `300` | The overall request limit per viewer per minute. |
 | `EDRAMA_ALERT_EMAILS`, `EDRAMA_ALERT_SLACK_WEBHOOK_URL` | empty | Fallbacks for system alerts when Settings has none. |
 | `FIREBASE_CREDENTIALS` | empty | Path to a Firebase service-account file, when Settings has none. |
 | `EDRAMA_OWNER_NAME`, `EDRAMA_OWNER_EMAIL`, `EDRAMA_OWNER_PASSWORD` | empty | Read by `php artisan edrama:create-owner` in a deploy script ([Server commands](commands.mdx)). Remove the password once the Owner exists. |
 | `EDRAMA_FFMPEG_PATH`, `EDRAMA_FFPROBE_PATH` | empty | See [Video processing](video-processing.mdx). |
+| `EDRAMA_FFMPEG_DOWNLOAD_URL`, `EDRAMA_FFMPEG_DOWNLOAD_SHA256` | empty | Your own `https` copy of ffmpeg for the [automatic setup](../admin/system/system-health.mdx#automatic-setup), with its SHA-256. Set both or neither. |
+| `AI_SUPPORT_*` | off | The optional support assistant. See [its settings](../admin/system/support-assistant.mdx#settings-in-env). |
 
 <details>
 <summary>Advanced: video encoding, rate limits and housekeeping</summary>

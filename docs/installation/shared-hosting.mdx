@@ -1,14 +1,14 @@
 ---
 title: "Install on shared hosting"
 sidebar_label: "Shared hosting (cPanel)"
-description: "Install eDrama on shared hosting such as cPanel, including PHP 8.5, the domain's folder, ffmpeg and the single cron line."
+description: "Install eDrama on shared hosting such as cPanel, including PHP 8.5 or 8.6, the domain's folder, ffmpeg and the single cron line."
 ---
 
-Shared hosting (cPanel, Plesk, DirectAdmin, aaPanel and similar) works for eDrama, with two things to check first: that you can choose **PHP 8.5**, and that the host lets you run **ffmpeg** (or you use Cloudflare Stream for video instead). There's no supervisor on shared hosting, and you don't need it: one cron line runs both the schedule and the queues.
+Shared hosting (cPanel, Plesk, DirectAdmin, aaPanel and similar) works for eDrama, with two things to check first: that you can choose **PHP 8.5** or **8.6**, and that the host lets you run **ffmpeg** (or you use Cloudflare Stream for video instead). There's no supervisor on shared hosting, and you don't need it: one cron line runs both the schedule and the queues.
 
-## 1. Choose PHP 8.5
+## 1. Choose PHP 8.5 or 8.6
 
-In cPanel, open **MultiPHP Manager** (or **Select PHP Version**), choose **PHP 8.5** for your domain, and make sure these extensions are ticked: bcmath, ctype, curl, fileinfo, gd, intl, json, mbstring, openssl, pdo_mysql, sodium, tokenizer, xml, zip.
+In cPanel, open **MultiPHP Manager** (or **Select PHP Version**), choose **PHP 8.5** or **PHP 8.6** for your domain, and make sure these extensions are ticked: bcmath, ctype, curl, fileinfo, gd, intl, json, mbstring, openssl, pdo_mysql, sodium, tokenizer, xml, zip.
 
 Then, in **Select PHP Version › Options** (or **MultiPHP INI Editor**):
 
@@ -28,7 +28,7 @@ The download holds the source code. One command installs the PHP packages and bu
 
 <Steps>
 
-1. **Install the tools.** You need PHP 8.5 with the extensions listed above, [Composer 2](https://getcomposer.org/download/) and [Node.js 24](https://nodejs.org/) (22.12 or newer works). On Windows and macOS, [Laravel Herd](https://herd.laravel.com/) can install all three.
+1. **Install the tools.** You need PHP 8.5 or 8.6 with the extensions listed above, [Composer 2](https://getcomposer.org/download/) and [Node.js 24](https://nodejs.org/) (22.12 or newer works). On Windows and macOS, [Laravel Herd](https://herd.laravel.com/) can install all three.
 2. **Open a terminal in the server's folder**, `Admin Panel Code/PHP_CODE_V<version>` in your download.
 3. **Run the command.** It takes a few minutes and needs internet access:
 

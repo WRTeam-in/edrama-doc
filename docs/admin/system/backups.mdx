@@ -1,0 +1,58 @@
+---
+title: "Backups"
+sidebar_label: "Backups"
+description: "Back up the whole database into a ZIP, download it, and restore it when you need it."
+---
+
+<Path>System › Backups</Path> saves your whole database as a ZIP file that you can download. Make one before every update and every big change.
+
+**Only the Owner** sees this page. Every backup, download and delete is recorded in the audit log.
+
+## Make a backup
+
+<Steps>
+
+1. Open <Path>System › Backups</Path> as the Owner.
+2. Choose **Back up now**. It runs in the background: the page shows the progress, and you can leave it. The bell rings when it's ready.
+3. Choose **Download** and keep the file somewhere other than this server.
+
+</Steps>
+
+One backup runs at a time, and **Cancel** stops it. The newest 7 are kept, and the oldest is deleted first. Change that number with `EDRAMA_BACKUPS_KEEP` in [the environment file](../../installation/environment-file.mdx).
+
+Backups need the [cron line](../../installation/cron-and-queues.mdx), like all background work, and PHP's `zip` extension.
+
+:::tip[A very large database]
+A backup from this page may take up to 10 minutes. For a larger database, run `php artisan edrama:backup-database` on the server: it has no time limit, and the backup shows on the same page.
+:::
+
+## What a backup holds
+
+| | |
+|---|---|
+| **Inside** | Every table's structure and rows, a `README.txt` with the restore steps, and a list of each table's row count. |
+| **Left empty** | Sessions, cache, queued and failed jobs, and password reset links. After a restore, everyone signs in again. |
+| **Not inside** | Uploaded files and videos (they stay in your storage) and the `.env` file. |
+
+:::warning
+- **Back up your files and `.env` too.** Without the `APP_KEY` from `.env`, the keys and passwords saved in Settings can't be read after a restore.
+- **Keep the ZIP private.** It holds your viewers' details and your team's sign-in data.
+:::
+
+## Restore a backup
+
+A restore is done on the server or in your hosting panel, not in the Admin Panel.
+
+<Steps>
+
+1. Unzip the backup.
+2. Create an empty database, or use the one you want to replace. **The restore replaces the tables in it.**
+3. Import `database.sql` with phpMyAdmin's **Import**, or on the server:
+
+   ```bash title="Server"
+   mysql -u USER -p DATABASE < database.sql
+   ```
+
+4. Set that database in `.env`, then run `php artisan optimize`.
+
+</Steps>

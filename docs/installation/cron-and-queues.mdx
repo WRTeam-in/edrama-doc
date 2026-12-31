@@ -15,7 +15,13 @@ If the cron line is missing, episodes never release, scheduled pushes never go o
 
 ## The cron line
 
-Every server needs exactly **one** cron entry. The easiest way to get it right is to copy it from the panel:
+Every server needs exactly **one** cron entry.
+
+:::tip[Let eDrama add it]
+On a Linux server that allows it, the Owner can choose **Set up automatically** in <Path>System › System</Path>. It adds the cron line and installs ffmpeg if it's missing. See [Automatic setup](../admin/system/system-health.mdx#automatic-setup).
+:::
+
+To add it by hand, the easiest way to get it right is to copy it from the panel:
 
 <Screen
   id="admin-system-setup"

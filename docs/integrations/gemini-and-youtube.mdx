@@ -1,7 +1,7 @@
 ---
 title: "Google Gemini and YouTube"
 sidebar_label: "Gemini & YouTube"
-description: "Keys for AI Studio's Gemini models, and the rules for using YouTube videos as episodes."
+description: "Keys for AI Studio and the support assistant, which use Google Gemini, and the rules for using YouTube videos as episodes."
 ---
 
 ## Google Gemini (AI Studio)
@@ -18,6 +18,10 @@ Google checks a key before it's saved; only its last 4 characters are shown afte
 Google's own limits apply to each key: a Tier 1 project allows about **40 videos a day** and 8 requests a minute, which is why eDrama runs 2 calls at once by default.
 
 Prompts and images used in AI Studio are sent to Google, under the account that pays. Every frame Google makes carries its **SynthID** watermark. See [AI Studio settings](../admin/settings/ai-studio.mdx).
+
+## Google Gemini (support assistant)
+
+The **support assistant** is an optional chat in the Admin Panel that answers your team's questions about eDrama. It is **off** until the Owner switches it on at `/ai-support`. It has its own Gemini API key, separate from AI Studio's; both can be the same key. Google may charge you for its answers. What it sends to Google and how to set it up: [Support assistant](../admin/system/support-assistant.mdx).
 
 ## YouTube episodes
 

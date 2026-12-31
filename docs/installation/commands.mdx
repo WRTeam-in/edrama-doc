@@ -12,7 +12,7 @@ php artisan list edrama
 ```
 
 :::tip[Which `php`?]
-If `php -v` doesn't print **8.5**, use the full path of PHP 8.5 instead of `php`, for example `/usr/local/bin/php` or the path your host gives. <Path>System › System</Path> shows the PHP binary your server uses.
+If `php -v` doesn't print **8.5** or **8.6**, use the full path of one of them instead of `php`, for example `/usr/local/bin/php` or the path your host gives. <Path>System › System</Path> shows the PHP binary your server uses.
 :::
 
 ## Commands you may run
@@ -29,6 +29,7 @@ If `php -v` doesn't print **8.5**, use the full path of PHP 8.5 instead of `php`
 | `php artisan edrama:creator-report --month=2026-10` | Builds the monthly creator report again for a month (last month when `--month` is left out) and sends its link to Finance. |
 | `php artisan edrama:creator-revenue --month=2026-10` | Imports AdMob earnings and calculates creator revenue for review, for a month (last month by default). The same as **Import from AdMob** and **Calculate** on [Creator revenue](../admin/money/creator-revenue.mdx). |
 | `php artisan edrama:ai-recover` | Re-queues, ends or fetches AI Studio calls that a stopped worker left behind. It also runs by itself every 5 minutes. |
+| `php artisan edrama:backup-database` | Backs up the whole database into a ZIP. It shows on <Path>System › Backups</Path>, where the Owner downloads it. See [Backups](../admin/system/backups.mdx). |
 | `php artisan edrama:wallet-reconcile` | Checks that every wallet's balance equals its coin history and bonus lots. It **only reports**: it never changes a balance. Runs by itself daily. |
 | `php artisan queue:restart` | Makes running queue workers finish their current job and load new code. Run it **after every update** and after editing `.env`. |
 | `php artisan config:cache` | Reloads `.env` after you edit it. (`php artisan config:clear` also works; it reads `.env` on every request until you cache again.) |
